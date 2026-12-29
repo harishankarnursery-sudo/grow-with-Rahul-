@@ -1,0 +1,44 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{db}/documents {
+    function verified() { return request.auth != null && request.auth.token.email_verified; }
+    function admin() { return verified() && request.auth.token.email == 'harishankarnursery@gmail.com'; }
+    function price(p) { return p == 'Basic' ? 199 : p == 'Standard' ? 399 : 499; }
+    // live = not blocked, and either paid or inside the 3-day trial (server time)
+    function isLive(d) {
+      return d.get('blocked', false) == false &&
+        (request.time < d.get('paidUntil', timestamp.value(0)) ||
+         request.time < d.get('trialStart', timestamp.value(0)) + duration.value(3, 'd'));
+    }
+    match /shops/{uid} {
+      function owner() { return verified() && request.auth.uid == uid; }
+      function live() { return isLive(get(/databases/$(db)/documents/shops/$(uid)).data); }
+      allow get: if admin() || owner() || isLive(resource.data);
+      allow list: if admin();
+      allow create: if owner() && request.resource.data.trialStart == request.time
+        && request.resource.data.plan == 'Basic' && request.resource.data.blocked == false
+        && request.resource.data.email == request.auth.token.email
+        && !('paidUntil' in request.resource.data);
+      allow update: if admin() || (owner() && !request.resource.data.diff(resource.data).affectedKeys()
+        .hasAny(['plan','blocked','paidUntil','trialStart','email']));
+      allow delete: if admin();
+      match /products/{id} {
+        allow read: if owner() || admin() || live();
+        allow write: if admin() || (owner() && live());
+      }
+      match /orders/{id} {
+        allow create: if live() && request.resource.data.status == 'New'
+          && request.resource.data.keys().hasOnly(['customer','phone','items','total','status','at']);
+        allow read, update, delete: if admin() || (owner() && live());
+      }
+      match /payments/{id} {
+        allow read: if owner() || admin();
+        allow create: if owner() && request.resource.data.status == 'Pending'
+          && request.resource.data.plan in ['Basic','Standard','Pro']
+          && request.resource.data.amount == price(request.resource.data.plan)
+          && request.resource.data.keys().hasOnly(['plan','amount','utr','status','at']);
+        allow update, delete: if admin();
+      }
+    }
+  }
+}

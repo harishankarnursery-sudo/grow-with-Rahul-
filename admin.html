@@ -1,0 +1,87 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Admin | Grow with Rahul</title>
+<style>
+*{box-sizing:border-box;margin:0}body{background:#000;color:#eef7ea;font:16px/1.5 system-ui,sans-serif}
+main{max-width:560px;margin:auto;padding:16px 16px 60px}h1{font-size:22px;color:#8cf02a;margin:14px 0 8px}
+input{width:100%;padding:11px;margin:5px 0;background:#0c1609;color:#fff;border:1px solid #2f5a22;border-radius:8px;font:inherit}
+button{padding:10px 14px;margin:4px 4px 4px 0;background:#8cf02a;color:#032100;border:0;border-radius:8px;font:600 15px system-ui;cursor:pointer}
+button.alt{background:none;color:#8cf02a;border:1px solid #2f5a22}button.red{background:#5a1a1a;color:#ffb4b4}
+.card{border:1px solid #23421a;border-radius:12px;padding:14px;margin:10px 0;overflow-wrap:anywhere}
+a{color:#8cf02a}#msg{color:#ffd166;min-height:24px}
+</style></head><body><main><p id="msg" role="status"></p><div id="view"></div></main>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="config.js"></script>
+<script>
+const config=window.FB;
+const ms=t=>t?.toMillis?t.toMillis():0;
+const trialEnd=s=>(s.trialStart===null?Date.now():ms(s.trialStart))+3*864e5;
+const live=s=>!s.blocked&&(Date.now()<ms(s.paidUntil)||Date.now()<trialEnd(s));
+
+const ADMIN="harishankarnursery@gmail.com";
+const $=id=>document.getElementById(id);
+const say=t=>$('msg').textContent=t;
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const run=async f=>{try{await f()}catch(e){say(e.message)}};
+let auth,db,shops=[],pays={};
+
+function login(){
+  $('view').innerHTML='<h1>Admin login</h1><input id="em" type="email" placeholder="Email"><input id="pw" type="password" placeholder="Password"><button onclick="signin()">Log in</button>';
+}
+function signin(){run(async()=>{await auth.signInWithEmailAndPassword($('em').value.trim(),$('pw').value)})}
+
+async function load(){
+  say('Loading...');
+  const q=await db.collection('shops').get();
+  shops=q.docs.map(d=>({id:d.id,...d.data()}));
+  pays={};
+  await Promise.all(shops.map(async s=>{
+    const p=await db.collection('shops').doc(s.id).collection('payments').get();
+    pays[s.id]=p.docs.map(d=>({id:d.id,...d.data()}));
+  }));
+  say('');draw();
+}
+
+function card(s){
+  const P=pays[s.id].find(p=>p.status==='Pending');
+  return '<div class="card"><b>'+esc(s.name||'(no name)')+'</b> '+(live(s)?(Date.now()<ms(s.paidUntil)?'🟢 Paid':'🟡 Trial'):'🔴 Off')+'<br>Email verified ✅'+'<br>'+esc(s.email)+'<br>'+esc(s.phone)+', plan: '+esc(s.plan)+
+  '<br><a href="site.html?shop='+esc(s.id)+'" target="_blank">View site</a><br>'+
+  (P?'<b>Pending: '+esc(P.plan)+', ₹'+esc(P.amount)+'</b><br>UTR: '+esc(P.utr)+'<br><button onclick="approve(\''+esc(s.id)+'\',\''+esc(P.id)+'\')">Approve payment</button><button class="red" onclick="reject(\''+esc(s.id)+'\',\''+esc(P.id)+'\')">Reject</button>'
+  :'<button class="alt" onclick="setBlocked(\''+esc(s.id)+'\','+!s.blocked+')">'+(s.blocked?'Unblock':'Block')+'</button>')+'</div>';
+}
+
+function draw(){
+  const pend=shops.filter(s=>pays[s.id].some(p=>p.status==='Pending'));
+  const rest=shops.filter(s=>!pend.includes(s));
+  $('view').innerHTML='<h1>Pending payments ('+pend.length+')</h1>'+(pend.map(card).join('')||'<p>No pending payments.</p>')+
+  '<h1>Other shops ('+rest.length+')</h1>'+(rest.map(card).join('')||'<p>None yet.</p>')+
+  '<button class="alt" onclick="run(load)">Refresh</button><button class="alt" onclick="auth.signOut()">Log out</button>';
+}
+
+function approve(sid,pid){run(async()=>{
+  const P=pays[sid].find(p=>p.id===pid);
+  const price={Basic:199,Standard:399,Pro:499};
+  if(Number(P.amount)!==price[P.plan])return say('Amount does not match the plan. Reject it.');
+  const ref=db.collection('shops').doc(sid);
+  const from=Math.max(Date.now(),ms(shops.find(s=>s.id===sid).paidUntil));
+  const batch=db.batch();
+  batch.update(ref,{blocked:false,plan:P.plan,paidUntil:firebase.firestore.Timestamp.fromMillis(from+30*864e5)});
+  batch.update(ref.collection('payments').doc(pid),{status:'Approved'});
+  await batch.commit();
+  await load();say('Shop is live for 30 days.');
+})}
+function reject(sid,pid){run(async()=>{
+  await db.collection('shops').doc(sid).collection('payments').doc(pid).update({status:'Rejected'});
+  await load();say('Rejected.');
+})}
+function setBlocked(sid,v){run(async()=>{await db.collection('shops').doc(sid).update({blocked:v});await load()})}
+
+if(!config.apiKey){$('view').innerHTML='<h1>Admin</h1><p>Add your Firebase config in config.js first.</p>'}
+else{firebase.initializeApp(config);auth=firebase.auth();db=firebase.firestore();
+  auth.onAuthStateChanged(u=>run(async()=>{
+    if(!u)return login();
+    if(u.email!==ADMIN){await auth.signOut();return say('This page is for the admin only.')}
+    if(!u.emailVerified){await u.sendEmailVerification();await auth.signOut();return say('Verification link sent. Verify, then log in again.')}
+    await load();
+  }))}
+</script></body></html>

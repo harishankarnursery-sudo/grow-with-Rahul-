@@ -1,0 +1,75 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#000000"><title>Shop Panel | Grow with Rahul</title>
+<style>
+*{box-sizing:border-box;margin:0}body{background:#000;color:#eef7ea;font:16px/1.5 system-ui,sans-serif}
+main{max-width:480px;margin:auto;padding:16px 16px 90px}h1{font-size:22px;color:#8cf02a;margin-bottom:12px}
+textarea,input,select{width:100%;padding:11px;margin:5px 0;background:#0c1609;color:#fff;border:1px solid #2f5a22;border-radius:8px;font:inherit}
+button{padding:10px 14px;margin:4px 4px 4px 0;background:#8cf02a;color:#032100;border:0;border-radius:8px;font:600 15px system-ui}
+button.alt{background:none;color:#8cf02a;border:1px solid #2f5a22}.wide{width:100%}
+.card{border:1px solid #23421a;border-radius:12px;padding:14px;margin:10px 0;overflow-wrap:anywhere}
+img{width:48px;height:48px;object-fit:cover;border-radius:8px;vertical-align:middle;margin-right:10px}
+label{display:block;margin:8px 0}label input{width:auto;margin-right:8px}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:#000;border-top:1px solid #23421a}
+nav button{flex:1;margin:0;padding:14px 2px;background:none;color:#eef7ea;font-size:13px}nav i{display:block;font-style:normal;font-size:22px}nav button.on{color:#8cf02a;background:#14280d}
+#msg{position:fixed;left:14px;right:14px;bottom:96px;z-index:9;background:#ffd166;color:#201600;font-weight:700;border-radius:10px;padding:12px;text-align:center}#msg:empty{display:none}
+</style></head><body><main><p id="msg" role="status"></p><div id="view"></div></main><nav id="nav" hidden></nav>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="config.js"></script>
+<script>
+const config=window.FB,DEMO=!config.apiKey;
+const ms=t=>t?.toMillis?t.toMillis():0;
+const trialEnd=s=>(s.trialStart===null?Date.now():ms(s.trialStart))+3*864e5;
+const live=s=>!s.blocked&&(Date.now()<ms(s.paidUntil)||Date.now()<trialEnd(s));
+let auth,db,ref,shop={},products=[],orders=[],tab='Home';
+const blank={name:'',phone:'',whatsapp:'',instagram:'',timing:'',category:'Kirana',theme:'Auto',reviews:true,gallery:false,plan:'Basic',blocked:false};
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+let timer;const say=t=>{msg.textContent=t;clearTimeout(timer);timer=setTimeout(()=>msg.textContent='',5000)};
+const keep=()=>{try{localStorage.setItem('gwr',JSON.stringify({shop,products}));return true}catch(e){return false}};
+const run=async f=>{try{await f()}catch(e){say(e.message)}};
+const val=id=>document.getElementById(id).value.trim();
+function login(){nav.hidden=true;view.innerHTML=`<h1>Grow with Rahul</h1><input id="em" type="email" placeholder="Email"><input id="pw" type="password" placeholder="Password (6+ characters)">
+<button class="wide" onclick="act('in')">Log in</button><button class="wide alt" onclick="act('up')">Create account</button><button class="alt" onclick="act('forgot')">Forgot password</button>`}
+function act(k){run(async()=>{const e=val('em'),p=val('pw');
+if(k==='forgot'){await auth.sendPasswordResetEmail(e);return say('Reset link sent to your email.')}
+if(k==='up'){const c=await auth.createUserWithEmailAndPassword(e,p);await c.user.sendEmailVerification()}else await auth.signInWithEmailAndPassword(e,p)})}
+function verify(){nav.hidden=true;view.innerHTML=`<h1>Verify your email</h1><p>Open the link we emailed you. Check spam too.</p><button onclick="check()">I have verified</button><button class="alt" id="rs" onclick="resend()">Resend email</button><button class="alt" onclick="auth.signOut()">Log out</button>`}
+function check(){run(async()=>{await auth.currentUser.reload();if(!auth.currentUser.emailVerified)return say('Not verified yet.');await auth.currentUser.getIdToken(true);start(auth.currentUser)})}
+function resend(){run(async()=>{rs.disabled=true;setTimeout(()=>rs.disabled=false,60000);await auth.currentUser.sendEmailVerification();say('Sent. You can resend after 60 seconds.')})}
+async function start(u){say('');ref=db.collection('shops').doc(u.uid);const s=await ref.get();
+if(!s.exists)await ref.set({...blank,email:u.email,trialStart:firebase.firestore.FieldValue.serverTimestamp()});
+ref.onSnapshot(d=>{shop={...blank,...d.data()};draw()});
+ref.collection('products').onSnapshot(q=>{products=q.docs.map(d=>({id:d.id,...d.data()}));draw()});
+ref.collection('orders').orderBy('at','desc').onSnapshot(q=>{if(q.docChanges().some(c=>c.type==='added'&&c.doc.data().status==='New'))say('🔔 You have a new order.');orders=q.docs.map(d=>({id:d.id,...d.data()}));draw()});show('Home')}
+function show(t){tab=t;say('');draw(true)}
+function draw(force){
+if(!force&&tab==='Website'&&document.getElementById('name'))return;
+if(!force&&tab==='Products'&&document.getElementById('pn'))return list();
+nav.hidden=false;nav.innerHTML=['Home','Orders','Products','Website','Profile'].map(t=>`<button class="${t===tab?'on':''}" onclick="show('${t}')"><i aria-hidden="true">${{Home:'🏠',Orders:'🛒',Products:'📦',Website:'🌐',Profile:'👤'}[t]}</i>${t}</button>`).join('');
+if(!DEMO&&!live(shop)&&tab!=='Profile'){view.innerHTML='<h1>Trial expired</h1><p>Please choose a plan to continue. Your website is off until payment is approved.</p><p><a style="color:#8cf02a" href="join.html?pay=1">Choose a plan and pay</a></p>';return}
+const fresh=orders.filter(o=>o.status==='New').length;let h=`<h1>${tab}</h1>`;
+if(tab==='Home')h+=`<div class="card"><b>🟢 Website is LIVE</b><br>${DEMO?'Demo':Date.now()<ms(shop.paidUntil)?esc(shop.plan)+' plan till '+new Date(ms(shop.paidUntil)).toLocaleDateString('en-IN'):'Free trial till '+new Date(trialEnd(shop)).toLocaleString('en-IN')+' <a style="color:#8cf02a" href="join.html?pay=1">Pay now</a>'}</div><div class="card">New orders: <b>${fresh}</b><br>Products: <b>${products.length}</b></div>`;
+if(tab==='Home')h+=`<a style="color:#8cf02a" href="site.html${DEMO?'':'?shop='+auth.currentUser.uid}">Open my website</a>`;
+if(tab==='Home')h+=`<div class="card">Total sales (done orders): <b>₹${orders.filter(o=>o.status==='Done').reduce((a,o)=>a+Number(o.total||0),0)}</b></div><div class="card"><b>Setup steps</b><br>${[['Shop name',shop.name],['Logo',shop.logo],['Banner photo',shop.banner],['First product',products.length]].map(([k,v])=>(v?'✅ ':'⬜ ')+k).join('<br>')}</div><button onclick="share()">Share my website</button>`;
+if(tab==='Orders')h+=orders.map(o=>`<div class="card"><b>${esc(o.customer)}</b> (${esc(o.status)})<br>${esc(o.items)}<br>₹${esc(o.total)}, ${esc(o.phone)}<br><button onclick="mark('${o.id}','${o.status==='New'?'Accepted':'Done'}')">${o.status==='New'?'Accept':'Mark done'}</button><a href="tel:${esc(o.phone)}" style="color:#8cf02a">Call</a></div>`).join('')||'<p>No orders yet.</p>';
+if(tab==='Products')h+=`<input id="pn" placeholder="Product name"><input id="pp" type="number" min="0" placeholder="Price in ₹"><input id="po" type="number" min="0" placeholder="Old price (only if on discount)"><input id="pc" placeholder="Category, e.g. Snacks"><input id="pd" placeholder="Description"><input id="pf" type="file" accept="image/*"><button class="wide" onclick="add()">Add product</button><div id="list"></div>`;
+if(tab==='Website'){const f=(k,l)=>`<input id="${k}" placeholder="${l}" aria-label="${l}" value="${esc(shop[k])}">`,sel=(k,a)=>`<select id="${k}" aria-label="${k}">${a.map(x=>`<option ${shop[k]===x?'selected':''}>${x}</option>`).join('')}</select>`;
+h+=f('name','Shop name')+f('phone','Phone')+f('whatsapp','WhatsApp number')+f('instagram','Instagram ID')+f('timing','Shop timings')+f('tagline','Headline on your website')+f('offer','Offer text')+f('delivery','Delivery charge in ₹')+f('upi','Your UPI ID')+`<label>Sale ends on<input type="date" id="saleEnd" value="${esc(shop.saleEnd)}"></label><textarea id="faq" rows="3" placeholder="One per line: Question | Answer">${esc(shop.faq)}</textarea>`+f('address','Shop address')+f('about','About your shop')+['open','close'].map(k=>`<label>${k==='open'?'Opens':'Closes'} at<input type="time" id="${k}" value="${esc(shop[k])}"></label>`).join('')+`<textarea id="reviewText" rows="3" placeholder="Real customer reviews, one per line">${esc(shop.reviewText)}</textarea><label>Logo<input type="file" id="logo" accept="image/*"></label><label>Banner photo<input type="file" id="banner" accept="image/*"></label><label>Gallery (up to 6 photos)<input type="file" id="photos" accept="image/*" multiple></label>`+sel('category',['Kirana','Nursery','Salon','Restaurant','Clothing','Electronics','Mobile Shop','Mobile Repair','Medical','Housekeeping','Home Services','Other'])+sel('theme',['Auto','Green','Black and Gold','Blue'])+
+['reviews','gallery'].map(k=>`<label><input type="checkbox" id="${k}" ${shop[k]?'checked':''}>Show ${k}</label>`).join('')+'<button class="wide" onclick="save()">Save and publish</button>'}
+if(tab==='Profile')h+=`<div class="card">${esc(shop.name)||'Your shop'}<br>${esc(shop.email)}<br>Email: verified ✅<br>Plan: ${esc(shop.plan)}</div><a style="color:#8cf02a" href="join.html?pay=1">Pay or upgrade</a><br><button class="alt" onclick="DEMO?say('Demo mode'):auth.signOut().then(()=>location.reload())">Log out</button>`;
+view.innerHTML=h;if(tab==='Products')list()}
+function list(){document.getElementById('list').innerHTML=products.map(p=>`<div class="card">${p.photo?`<img src="${esc(p.photo)}" alt="">`:''}${esc(p.name)}, ₹${esc(p.price)} <button class="alt" onclick="del('${p.id}')">Remove</button><button class="alt" onclick="stock('${p.id}',${!p.out})">${p.out?'Back in stock':'Mark out of stock'}</button></div>`).join('')||'<p>No products yet. Added products will show here.</p>'}
+function stock(id,out){run(async()=>{if(DEMO){products.find(p=>p.id===id).out=out;keep();list()}else await ref.collection('products').doc(id).update({out})})}
+function share(){const u=new URL('site.html'+(DEMO?'':'?shop='+auth.currentUser.uid),location.href).href;navigator.share?navigator.share({url:u}).catch(()=>{}):prompt('Copy your link',u)}
+async function shrink(file,max=400){if(!file)return'';const i=await createImageBitmap(file),r=Math.min(1,max/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=i.width*r;c.height=i.height*r;c.getContext('2d').drawImage(i,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.7)}
+function add(){run(async()=>{const p={name:val('pn'),price:Number(val('pp')),old:Number(val('po'))||0,cat:val('pc'),desc:val('pd'),out:false};if(!p.name||!(p.price>0))return say('Enter name and price.');p.photo=await shrink(pf.files[0]);
+if(DEMO){products.push({id:String(Date.now()),...p});keep();list()}else await ref.collection('products').add(p);pn.value=pp.value=po.value=pc.value=pd.value=pf.value='';say('Product added.')})}
+function del(id){run(async()=>{if(DEMO){products=products.filter(p=>p.id!==id);keep();list()}else await ref.collection('products').doc(id).delete()})}
+function mark(id,status){run(async()=>{if(DEMO){orders.find(o=>o.id===id).status=status;draw()}else await ref.collection('orders').doc(id).update({status})})}
+function save(){run(async()=>{say('Saving…');const d={};for(const k of['name','phone','whatsapp','instagram','timing','category','theme','address','about','open','close','reviewText','tagline','offer','delivery','upi','saleEnd','faq'])d[k]=val(k);for(const k of['reviews','gallery'])d[k]=document.getElementById(k).checked;
+for(const[k,m]of[['logo',200],['banner',800]]){const x=document.getElementById(k).files[0];if(x)d[k]=await shrink(x,m)}const g=[...document.getElementById('photos').files].slice(0,6);if(g.length)d.photos=await Promise.all(g.map(x=>shrink(x,500)));
+if(DEMO){Object.assign(shop,d);say(keep()?'Saved on this phone ✅ (demo). Open my website to see it.':'Could not save: photos are too large.')}else{await ref.update(d);say('Saved ✅')}})}
+if(DEMO){shop={...blank,name:'Demo Shop',email:'demo@shop.com',blocked:false};orders=[{id:'1',customer:'Sample customer',items:'2 x Item',total:398,phone:'0000000000',status:'New'}];products=[{id:'a',name:'Sample product 1',price:199},{id:'b',name:'Sample product 2',price:499}];try{const x=JSON.parse(localStorage.getItem('gwr'));if(x){shop=x.shop;products=x.products}}catch(e){}
+show('Home');say('Demo mode: saved only on this phone.')}
+else{firebase.initializeApp(config);auth=firebase.auth();db=firebase.firestore();auth.onAuthStateChanged(u=>!u?login():u.emailVerified?run(()=>start(u)):verify())}
+</script></body></html>

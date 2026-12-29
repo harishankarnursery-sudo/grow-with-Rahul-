@@ -1,22 +1,45 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Shop</title>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Mulish:wght@400;700;800&display=swap" rel="stylesheet"><style>
 :root{--a:#1d5c38;--t:#eaf4e6}*{box-sizing:border-box;margin:0}[hidden]{display:none!important}
-body{background:#fffdf9;color:#1f1a17;font:16px/1.5 Mulish,system-ui,sans-serif}main{max-width:760px;margin:auto;padding-bottom:100px}
+body{--bg:#fffdf9;--ink:#1f1a17;--s:#fff;--on:#fff;background:var(--bg);color:var(--ink);font:16px/1.5 Mulish,system-ui,sans-serif}main{max-width:760px;margin:auto;padding-bottom:100px}
 h1,h2,.brand{font-family:'Playfair Display',serif;line-height:1.15}h1{font-size:36px}h2{text-align:center;margin:30px 14px 14px;font-size:25px}h2:after{content:'';display:block;width:50px;height:3px;background:var(--a);margin:6px auto 0}
-button,.btn{display:inline-block;border:0;border-radius:99px;padding:11px 18px;margin:3px;background:var(--a);color:#fff;font:800 14px Mulish,system-ui;text-decoration:none}
+button,.btn{display:inline-block;border:0;border-radius:99px;padding:11px 18px;margin:3px;background:var(--a);color:var(--on);font:800 14px Mulish,system-ui;text-decoration:none}
 .top{background:#1f1a17;color:#fff;text-align:center;font-size:13px;padding:7px}header{display:flex;gap:10px;align-items:center;padding:12px 14px}.brand{font-size:23px;color:var(--a)}#logo{width:46px;height:46px;border-radius:50%;object-fit:cover}
-.hero{background:var(--t) center/cover;min-height:380px;display:flex;align-items:flex-end;padding:14px;position:relative}.ico{position:absolute;top:40px;right:30px;font-size:120px}.box{background:rgba(255,255,255,.94);border-radius:20px;padding:18px;position:relative;width:100%}
+.hero{background:var(--t) center/cover;min-height:380px;display:flex;align-items:flex-end;padding:14px;position:relative}.ico{position:absolute;top:40px;right:30px;font-size:120px}.box{background:var(--s);border-radius:20px;padding:18px;position:relative;width:100%}
 .trust{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:14px;text-align:center;font-size:13px;font-weight:700}.trust div{background:var(--t);border-radius:14px;padding:10px 4px}
-input{width:100%;padding:12px 14px;margin:5px 0;border:1px solid #cfc6bd;border-radius:14px;background:#fff;color:#1f1a17;font:inherit}input[type=radio]{width:auto;margin-right:6px}
+input{width:100%;padding:12px 14px;margin:5px 0;border:1px solid #cfc6bd;border-radius:14px;background:var(--s);color:var(--ink);font:inherit}input[type=radio]{width:auto;margin-right:6px}
 .cats{display:flex;overflow-x:auto;gap:8px;padding:6px 12px}.cats button{white-space:nowrap}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:12px;padding:8px 14px}.card{background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 8px 22px rgba(0,0,0,.09);overflow-wrap:anywhere;position:relative;padding-bottom:8px;text-align:center}
-.card img,.ph,.grid>img{width:100%;aspect-ratio:1;object-fit:cover;background:var(--t)}.ph{display:flex;align-items:center;justify-content:center;font-size:54px}.grid>img{border-radius:14px}.off{position:absolute;top:8px;left:8px;background:var(--a);color:#fff;border-radius:99px;font-size:12px;padding:2px 9px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:12px;padding:8px 14px}.card{background:var(--s);border-radius:18px;overflow:hidden;box-shadow:0 8px 22px rgba(0,0,0,.09);overflow-wrap:anywhere;position:relative;padding-bottom:8px;text-align:center}
+.card img,.ph,.grid>img{width:100%;aspect-ratio:1;object-fit:cover;background:var(--t)}.ph{display:flex;align-items:center;justify-content:center;font-size:54px}.grid>img{border-radius:14px}.off{position:absolute;top:8px;left:8px;background:var(--a);color:var(--on);border-radius:99px;font-size:12px;padding:2px 9px}
 .hero.center{text-align:center;align-items:center}.hero.split{min-height:280px;align-items:center}.hero.split .box{width:70%}.rows{padding:8px 14px;display:grid;gap:10px}.rows .card img,.rows .ph{display:none}.rows .card{padding:12px}select{width:100%;padding:11px;border-radius:14px}
 .coll{display:block;width:calc(100% - 28px);margin:10px 14px;min-height:150px;border-radius:20px;background:var(--a) center/cover;font-size:24px}.sale{background:#111;color:#fff;text-align:center;padding:24px;margin-top:14px}
-.band{margin:26px 14px;border-radius:22px;background:var(--t);padding:24px;text-align:center}.note{background:#fff;border-radius:16px;padding:14px;margin:8px 14px;box-shadow:0 4px 14px rgba(0,0,0,.07)}
+.band{margin:26px 14px;border-radius:22px;background:var(--t);padding:24px;text-align:center}.note{background:var(--s);color:inherit;border-radius:16px;padding:14px;margin:8px 14px;box-shadow:0 4px 14px rgba(0,0,0,.07)}
 footer{background:#1f1a17;color:#fff;text-align:center;padding:26px 16px;margin-top:30px}
 #bar{position:fixed;bottom:10px;left:14px;right:14px;max-width:732px;margin:auto}#bar button{width:100%;margin:0;padding:15px}
-dialog{width:min(94vw,440px);border:0;border-radius:18px;padding:18px;margin:auto}
+dialog{background:var(--s);color:var(--ink);width:min(94vw,440px);border:0;border-radius:18px;padding:18px;margin:auto}
+
+a.note{text-decoration:none}select{background:var(--s);color:var(--ink)}
+/* Nursery: arches, like a garden gate */
+[data-c=Nursery] .hero{margin:0 10px;border-radius:190px 190px 24px 24px;min-height:440px}[data-c=Nursery] .ico{left:0;right:0;text-align:center;top:60px}
+[data-c=Nursery] .grid .card{border-radius:120px 120px 16px 16px;box-shadow:none;border:2px solid var(--t)}[data-c=Nursery] h2:after{content:'🌿';width:auto;height:auto;background:none}
+/* Clothing: fashion magazine */
+[data-c=Clothing] .hero{min-height:480px;padding:0}[data-c=Clothing] .box{border-radius:0;text-align:center}[data-c=Clothing] h1{font-size:46px;font-style:italic}
+[data-c=Clothing] .grid{grid-template-columns:1fr 1fr;gap:2px;padding:0}[data-c=Clothing] .card{border-radius:0;box-shadow:none}[data-c=Clothing] .card img,[data-c=Clothing] .ph{aspect-ratio:3/4}
+[data-c=Clothing] button,[data-c=Clothing] .btn,[data-c=Clothing] .coll{border-radius:0}[data-c=Clothing] h2:after{display:none}
+/* Restaurant: printed menu */
+[data-c=Restaurant] h2{font-style:italic}[data-c=Restaurant] .rows{gap:0;margin:0 14px;border:3px double var(--a);background:var(--s)}
+[data-c=Restaurant] .rows .card{display:flex;flex-wrap:wrap;align-items:center;gap:6px;text-align:left;background:none;border-radius:0;box-shadow:none;border-bottom:1px dashed var(--a)}[data-c=Restaurant] .rows .card>div{flex:1}[data-c=Restaurant] .rows .card button{padding:7px 12px}
+/* Salon: soft and round */
+[data-c=Salon] .hero{min-height:460px;border-radius:0 0 50% 50%/0 0 60px 60px;padding-bottom:40px}[data-c=Salon] .box{border-radius:48px}[data-c=Salon] h1{font-size:44px}[data-c=Salon] .rows .card,[data-c=Salon] .note{border-radius:99px 24px}
+/* Kirana: market price tags */
+[data-c=Kirana] .grid{grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}[data-c=Kirana] .card{border-radius:10px;box-shadow:none;border:2px dashed var(--a)}[data-c=Kirana] h2{text-align:left}[data-c=Kirana] h2:after{margin:6px 0 0}[data-c=Kirana] header{background:var(--a)}[data-c=Kirana] header .brand{color:var(--on)}
+/* Electronics and mobiles: showroom at night */
+[data-c=Electronics] .card,[data-c="Mobile Shop"] .card{border:1px solid var(--a);box-shadow:0 0 18px -6px var(--a)}[data-c=Electronics] button,[data-c=Electronics] .btn,[data-c="Mobile Shop"] button,[data-c="Mobile Shop"] .btn{border-radius:8px}
+/* Repair and home services: job cards */
+[data-c="Mobile Repair"] .rows .card,[data-c="Home Services"] .rows .card,[data-c=Housekeeping] .rows .card{text-align:left;border-radius:6px;border-left:8px solid var(--a)}
+[data-c=Nursery] .grid .off{left:50%;transform:translateX(-50%)}[data-c=Restaurant] .rows .off,[data-c=Salon] .rows .off{position:static;order:3}
+/* Medical: calm and plain */
+[data-c=Medical] .card,[data-c=Medical] .note{box-shadow:none;border:1px solid var(--t);border-top:4px solid var(--a);border-radius:8px}
 </style></head><body><main id="app">Loading…</main><div id="bar" hidden><button onclick="openCart()"></button></div><dialog id="dlg"></dialog>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
@@ -37,6 +60,9 @@ setInterval(()=>{const e=document.getElementById('cd');if(!e)return;const t=Math
 function render(){
 if(tier()<2)shop.theme='Auto';
 const c=look(),o=isOpen(),th={'Green':['#1d5c38','#eaf4e6'],'Black and Gold':['#7a5a0a','#f7efd9'],'Blue':['#1761c4','#e8f1fd']}[shop.theme]||[c.a,c.t];
+const LOOK={Nursery:['#1f5c38','#e3ecd6','#f6f3e7','#1d2b1f','#fffdf5'],Clothing:['#a3123a','#f6e4e8','#ffffff','#141414','#ffffff'],Restaurant:['#a2340f','#f8e3c4','#fff6e6','#3a1d0d','#fffbf2'],Salon:['#7b2860','#f6dfee','#fff7fb','#3d1c33','#ffffff'],Kirana:['#14703a','#fff0b8','#fffbea','#20261c','#ffffff'],Electronics:['#4cc9ff','#12233d','#0a1020','#e8f2ff','#121b30','#04121f'],'Mobile Shop':['#c79bff','#22183d','#0e0a1c','#f1eaff','#191230','#170a2b']},L=shop.theme&&shop.theme!=='Auto'?null:LOOK[shop.category];
+document.body.dataset.c=shop.category;['--bg','--ink','--s','--on'].forEach(k=>document.body.style.removeProperty(k));
+if(L){th.splice(0,2,L[0],L[1]);document.body.style.setProperty('--bg',L[2]);document.body.style.setProperty('--ink',L[3]);document.body.style.setProperty('--s',L[4]);document.body.style.setProperty('--on',L[5]||'#fff')}
 document.body.style.setProperty('--a',th[0]);document.body.style.setProperty('--t',th[1]);document.title=shop.name||'Shop';
 if(!document.getElementById('fnt'))document.head.insertAdjacentHTML('beforeend',`<link id="fnt" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=${c.font.replace(/ /g,'+')}:wght@700&display=swap"><style>h1,h2,.brand{font-family:'${c.font}',serif}</style>`);
 const cats=['All',...new Set(items.map(p=>p.cat).filter(Boolean))],h2=x=>`<h2>${x}</h2>`;

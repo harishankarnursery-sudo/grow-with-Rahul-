@@ -54,13 +54,48 @@ a.note{text-decoration:none}select{background:var(--s);color:var(--ink)}
 .more{display:flex;gap:10px;overflow-x:auto;text-align:center;font-size:13px}.more>div{flex:0 0 110px}.more img,.more .ph{width:110px;height:110px;object-fit:cover;border-radius:10px;font-size:40px}
 #dock{position:fixed;left:0;right:0;bottom:0;display:flex;gap:8px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:var(--s);box-shadow:0 -4px 14px #0002;z-index:4}#dock a{flex:1;text-align:center;margin:0}
 body{padding-bottom:76px}body:has(#bar:not([hidden])) #dock{display:none}
+
+/* ===== 3 templates ===== */
+body[data-l] .sec-in{animation:up .5s ease both}@keyframes up{from{opacity:0;transform:translateY(14px)}}
+/* 1 Luxe: framed hero, serif, large single cards */
+body[data-l="1"]{font-family:'Lora',Georgia,serif}
+body[data-l="1"] header{justify-content:center;border-bottom:1px solid #c9a24b}
+body[data-l="1"] .hero{margin:0;border-radius:0;border:10px solid var(--bg);outline:1px solid #c9a24b;outline-offset:-18px;min-height:460px;padding:30px;display:flex;align-items:flex-end;justify-content:center}
+body[data-l="1"] .box{text-align:center;border-radius:2px;border-top:3px solid #c9a24b}
+body[data-l="1"] h1{font-size:32px;font-style:normal}
+body[data-l="1"] h2{letter-spacing:.06em;text-transform:uppercase;font-size:18px;text-align:center}
+body[data-l="1"] .grid{grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px;padding:0 22px}
+body[data-l="1"] .grid .card{border-radius:2px;border:1px solid #c9a24b;padding:0 0 12px;box-shadow:none}
+body[data-l="1"] .card img,body[data-l="1"] .card .ph{aspect-ratio:4/3;width:100%;object-fit:cover}
+body[data-l="1"] button,body[data-l="1"] .btn{border-radius:2px}
+/* 2 Modern: compact rounded hero, sans, 2 columns */
+body[data-l="2"],body[data-l="2"] h1,body[data-l="2"] h2,body[data-l="2"] .brand{font-family:'Poppins',system-ui,sans-serif}
+body[data-l="2"] .hero{margin:12px;border-radius:28px;min-height:300px;padding:14px;display:flex;align-items:flex-end;border:0}
+body[data-l="2"] .box{text-align:left;border-radius:20px;width:100%}
+body[data-l="2"] h1{font-size:27px;font-style:normal}
+body[data-l="2"] h2{text-align:left;padding:0 14px;font-size:20px}body[data-l="2"] h2:after{display:none}
+body[data-l="2"] .grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;padding:0 12px}
+body[data-l="2"] .grid .card{border-radius:20px;border:0;box-shadow:0 10px 24px -14px #0006}
+body[data-l="2"] button,body[data-l="2"] .btn{border-radius:99px}
+/* 3 Store: short banner, products first, list rows */
+body[data-l="3"],body[data-l="3"] h1,body[data-l="3"] h2,body[data-l="3"] .brand{font-family:system-ui,sans-serif}
+body[data-l="3"] header{background:var(--a)}body[data-l="3"] header .brand{color:var(--on)}
+body[data-l="3"] .hero{margin:0;border:0;border-radius:0;min-height:190px;padding:12px;display:flex;align-items:center;background-color:var(--t)}
+body[data-l="3"] .box{text-align:left;border-radius:10px;max-width:420px}body[data-l="3"] h1{font-size:22px;font-style:normal;margin:4px 0}body[data-l="3"] .ico{display:none}
+body[data-l="3"] h2{text-align:left;padding:0 14px;font-size:18px;border-left:5px solid var(--a);margin-left:0}body[data-l="3"] h2:after{display:none}
+body[data-l="3"] .grid{grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:8px;padding:0 10px}
+body[data-l="3"] .grid .card{display:grid;grid-template-columns:110px 1fr;align-items:center;column-gap:10px;text-align:left;border-radius:10px;border:1px solid var(--t);box-shadow:none;padding:8px}
+body[data-l="3"] .grid .card>div{display:contents}body[data-l="3"] .grid .card>p,body[data-l="3"] .grid .card div p{grid-column:2;margin:2px 0}
+body[data-l="3"] .grid .card>button{grid-column:2;margin:2px 0;padding:8px}
+body[data-l="3"] .grid .card img,body[data-l="3"] .grid .card .ph{grid-column:1;grid-row:1/span 5;width:110px;height:110px;object-fit:cover;font-size:44px;aspect-ratio:1}
+body[data-l="3"] .grid .card{position:relative}body[data-l="3"] .grid .card .off{left:8px;transform:none}
 </style></head><body><main id="app">Loading…</main><div id="bar" hidden><button onclick="openCart()"></button></div><dialog id="dlg"></dialog>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script src="config.js"></script>
 <script src="templates.js"></script>
 <script>
-const DEMO=!window.FB.apiKey,cart={};let shop,items=[],ref,cat='All';
+const PV=new URLSearchParams(location.search),DEMO=!window.FB.apiKey||PV.has('cat'),cart={};let shop,items=[],ref,cat='All';
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const num=v=>String(v||'').replace(/\D/g,'');
 const wa=t=>{let n=num(shop.whatsapp);if(n.length===10)n='91'+n;return `https://wa.me/${n}?text=${encodeURIComponent(t)}`};
@@ -77,7 +112,9 @@ const c=look(),o=isOpen(),th={'Green':['#1d5c38','#eaf4e6'],'Black and Gold':['#
 const LOOK={Nursery:['#0f2d1f','#ece4cc','#f7f2e7','#14241b','#fffdf8'],Clothing:['#a3123a','#f6e4e8','#ffffff','#141414','#ffffff'],Restaurant:['#a2340f','#f8e3c4','#fff6e6','#3a1d0d','#fffbf2'],Salon:['#7b2860','#f6dfee','#fff7fb','#3d1c33','#ffffff'],Kirana:['#14703a','#fff0b8','#fffbea','#20261c','#ffffff'],Electronics:['#4cc9ff','#12233d','#0a1020','#e8f2ff','#121b30','#04121f'],'Mobile Shop':['#c79bff','#22183d','#0e0a1c','#f1eaff','#191230','#170a2b']},L=shop.theme&&shop.theme!=='Auto'?null:LOOK[shop.category];
 document.body.dataset.c=shop.category;['--bg','--ink','--s','--on'].forEach(k=>document.body.style.removeProperty(k));
 if(L){th.splice(0,2,L[0],L[1]);document.body.style.setProperty('--bg',L[2]);document.body.style.setProperty('--ink',L[3]);document.body.style.setProperty('--s',L[4]);document.body.style.setProperty('--on',L[5]||'#fff')}
-document.body.style.setProperty('--a',th[0]);document.body.style.setProperty('--t',th[1]);document.title=shop.name||'Shop';
+document.body.style.setProperty('--a',/^#[0-9a-f]{6}$/i.test(shop.brand||'')?shop.brand:th[0]);
+const LY=String(DEMO&&PV.get('l')||shop.layout||'');if(/^[123]$/.test(LY))document.body.dataset.l=LY;else delete document.body.dataset.l;
+const ORDER=LY==='1'?['about',...c.secs.filter(k=>k!=='about')]:LY==='3'?['products',...c.secs.filter(k=>k!=='products')]:c.secs;document.body.style.setProperty('--t',th[1]);document.title=shop.name||'Shop';
 if(!document.getElementById('fnt'))document.head.insertAdjacentHTML('beforeend',`<link id="fnt" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=${c.font.replace(/ /g,'+')}:wght@700&display=swap"><style>h1,h2,.brand{font-family:'${c.font}',serif}</style>`);
 const cats=['All',...new Set(items.map(p=>p.cat).filter(Boolean))],h2=x=>`<h2>${x}</h2>`;
 const S={offer:shop.offer?`<div class="band"><h2 style="margin:0 0 8px">Special offer</h2><p>${esc(shop.offer)}</p></div>`:'',
@@ -95,8 +132,8 @@ if(tier()<2)S.gallery=S.book='';
 app.innerHTML=`${DEMO?`<div class="cats">${Object.keys(CATS).map(k=>`<button onclick="location.search='?cat=${encodeURIComponent(k)}'">${k}</button>`).join('')}</div>`:''}
 ${shop.offer?`<div class="top">${esc(shop.offer)}</div>`:''}<header>${shop.logo?`<img id="logo" src="${esc(shop.logo)}" alt="">`:''}<div class="brand">${esc(shop.name)}</div></header>
 <div class="hero ${c.hero}" ${shop.banner?`style="background-image:url('${esc(shop.banner)}')"`:''}>${shop.banner?'':`<span class="ico">${c.icon}</span>`}<div class="box"><p>${esc(shop.category)}${o===null?'':o?' · 🟢 Open now':' · 🔴 Closed now'}</p><h1>${esc(shop.tagline||c.line)}</h1><a class="btn" href="${wa('Hello')}">WhatsApp</a><a class="btn" href="tel:${num(shop.phone)}">Call</a>${shop.address?`<a class="btn" href="https://maps.google.com/?q=${encodeURIComponent(shop.address)}">Directions</a>`:''}<button onclick="share()">Share</button></div></div>
-${c.note?`<p class="note">${c.note}</p>`:''}${new Date(shop.saleEnd+'T23:59:59')>Date.now()?`<div class="sale">Sale ends in<h1 id="cd">…</h1></div>`:''}${c.secs.map(k=>S[k]).join('')}${S.video}${S.faq}<div class="trust"><div>💵<br>Cash or UPI</div><div>🛵<br>${+shop.delivery?'Delivery ₹'+esc(shop.delivery):'Delivery or pick up'}</div><div>📞<br>Call us</div></div>
-<footer><div class="brand" style="color:#fff">${esc(shop.name)}</div>${shop.slogan?`<p class="slogan">${esc(shop.slogan)}</p>`:''}<p>${esc(shop.address)}<br>${esc(shop.timing)}<br>${esc(shop.phone)}<br>${esc(shop.instagram)}</p><p><small>© ${new Date().getFullYear()} · Made with Grow with Rahul</small></p><button onclick="info('Privacy')">Privacy</button><button onclick="info('Terms')">Terms</button></footer>`;
+${c.note?`<p class="note">${c.note}</p>`:''}${new Date(shop.saleEnd+'T23:59:59')>Date.now()?`<div class="sale">Sale ends in<h1 id="cd">…</h1></div>`:''}${ORDER.map(k=>S[k]).join('')}${S.video}${S.faq}<div class="trust"><div>💵<br>Cash or UPI</div><div>🛵<br>${+shop.delivery?'Delivery ₹'+esc(shop.delivery):'Delivery or pick up'}</div><div>📞<br>Call us</div></div>
+<footer><div class="brand" style="color:#fff">${esc(shop.name)}</div>${shop.slogan?`<p class="slogan">${esc(shop.slogan)}</p>`:''}<p>${esc(shop.address)}<br>${esc(shop.timing)}<br>${esc(shop.phone)}<br>${esc(shop.email&&!DEMO?shop.email:'')}<br>${esc(shop.instagram)}</p><p><small>© ${new Date().getFullYear()} · Made with Grow with Rahul</small></p><button onclick="info('Privacy')">Privacy</button><button onclick="info('Terms')">Terms</button></footer>`;
 document.getElementById('dock')?.remove();document.body.insertAdjacentHTML('beforeend',`<nav id="dock"><a class="btn" href="tel:${esc(shop.phone)}">Call</a><a class="btn" href="${wa('Hello')}">WhatsApp</a><a class="btn go" href="#" onclick="document.getElementById('grid')?.scrollIntoView({behavior:'smooth'});return false">Shop now</a></nav>`);
 document.head.querySelector('[name=description]')?.remove();document.head.insertAdjacentHTML('beforeend',`<meta name="description" content="${esc((shop.about||shop.name+', '+shop.category).slice(0,150))}">`);list()}
 async function book(e){e.preventDefault();const f=e.target,out=f.querySelector('p');

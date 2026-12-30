@@ -31,6 +31,16 @@ service cloud.firestore {
           && request.resource.data.keys().hasOnly(['customer','phone','items','total','status','at']);
         allow read, update, delete: if admin() || (owner() && live());
       }
+      // abandoned carts: visitors save them (random id), only the shop owner can read
+      match /carts/{id} {
+        allow create, update: if live()
+          && request.resource.data.keys().hasOnly(['items','phone','at'])
+          && request.resource.data.items is string && request.resource.data.items.size() <= 2000
+          && request.resource.data.phone is string && request.resource.data.phone.size() <= 20
+          && request.resource.data.at == request.time;
+        allow delete: if live();
+        allow read: if admin() || (owner() && live());
+      }
       match /payments/{id} {
         allow read: if owner() || admin();
         allow create: if owner() && request.resource.data.status == 'Pending'

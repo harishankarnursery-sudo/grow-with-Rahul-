@@ -1,14 +1,15 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#F5F7F2"><title>Shop Panel | Grow with Rahul</title>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#F6F8F5"><title>Shop Panel | Grow with Rahul</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;600;700&display=swap">
 <style>
-:root{--bg:#F5F7F2;--card:#fff;--p:#76B947;--ink:#26352C;--line:#E2E8DF;--mute:#617067;--link:#3f7a22;--soft:#eaf4e2;--onp:#10220a;--sh:0 6px 20px -12px #26352c40}
-:root[data-t=dark]{--bg:#101512;--card:#1B241E;--p:#8BCB61;--ink:#F5F7F2;--line:#303B32;--mute:#a9b7ac;--link:#8BCB61;--soft:#26332a;--sh:0 6px 20px -12px #000}
+:root{--bg:#F6F8F5;--card:#fff;--p:#247A45;--ink:#1F2723;--line:#E5EAE5;--mute:#66716B;--link:#1E6A3B;--soft:#E8F3EB;--onp:#fff;--sh:0 1px 2px #1f27230a,0 10px 28px -18px #1f272340;--danger:#B42318;--dsoft:#FDF0EE;--dline:#F6D3CF}
+:root[data-t=dark]{--bg:#101512;--card:#1B241E;--p:#8BCB61;--ink:#F5F7F2;--line:#303B32;--mute:#a9b7ac;--link:#8BCB61;--soft:#26332a;--sh:0 6px 20px -12px #000;--danger:#FF9C92;--dsoft:#35201E;--dline:#5A302C}
 *{box-sizing:border-box;margin:0}[hidden]{display:none!important}
-body{background:var(--bg);color:var(--ink);font:15px/1.55 Inter,system-ui,sans-serif}
+body{background:var(--bg);color:var(--ink);font:15px/1.55 'Plus Jakarta Sans',Inter,system-ui,sans-serif}
 main{max-width:920px;margin:auto;padding:18px 16px 100px}
 h1{font-size:24px;letter-spacing:-.02em;margin-bottom:14px}h2{font-size:16px;margin:22px 0 8px}
 a{color:var(--link)}svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
 textarea,input,select{width:100%;padding:11px 12px;margin:5px 0;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:10px;font:inherit}
-button,.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:10px 15px;margin:4px 4px 4px 0;background:var(--p);color:var(--onp);border:1px solid var(--p);border-radius:10px;font:600 14px Inter,system-ui,sans-serif;text-decoration:none;cursor:pointer;transition:transform .15s,filter .15s}
+button,.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:10px 15px;margin:4px 4px 4px 0;background:var(--p);color:var(--onp);border:1px solid var(--p);border-radius:10px;font:600 14px 'Plus Jakarta Sans',Inter,system-ui,sans-serif;text-decoration:none;cursor:pointer;transition:transform .15s,filter .15s}
 button:hover,.btn:hover{filter:brightness(1.05)}button:active,.btn:active{transform:scale(.97)}
 .alt{background:transparent;color:var(--link);border-color:var(--line)}.wide{display:flex;width:100%}
 :focus-visible{outline:2px solid var(--link);outline-offset:2px}
@@ -35,7 +36,56 @@ nav button.on{color:var(--link);background:var(--soft)}
 #msg{position:fixed;left:14px;right:14px;bottom:92px;max-width:460px;margin:auto;z-index:9;background:var(--ink);color:var(--bg);font-weight:600;border-radius:12px;padding:12px;text-align:center}#msg:empty{display:none}
 #qr{display:none;background:#fff;padding:12px;width:204px;margin:10px auto;border-radius:8px}#qr img,#qr canvas{width:180px;height:180px;margin:0;border-radius:0}
 @media(min-width:800px){.grid{grid-template-columns:repeat(4,1fr)}nav{top:0;right:auto;width:200px;flex-direction:column;justify-content:flex-start;border:0;border-right:1px solid var(--line);padding-top:16px}nav button{flex:none;flex-direction:row;justify-content:flex-start;gap:10px;font-size:15px;padding:12px}body:has(#nav:not([hidden])){padding-left:200px}#msg{bottom:20px}}
-</style><script>try{document.documentElement.dataset.t=localStorage.getItem('gwr-theme')||'light'}catch(e){}</script></head><body><main><p id="msg" role="status"></p><div id="view"></div></main><nav id="nav" hidden></nav>
+/* ===== Premium settings UI ===== */
+body{overflow-x:hidden;-webkit-tap-highlight-color:transparent}
+main{padding-bottom:calc(110px + env(safe-area-inset-bottom))}
+h1{font-weight:800}
+input,select,textarea{border-radius:12px;transition:border-color .2s,box-shadow .2s}
+input:focus,select:focus,textarea:focus{border-color:var(--p);box-shadow:0 0 0 3px var(--soft);outline:0}
+button,.btn{border-radius:12px;transition:transform .15s,filter .15s,box-shadow .2s,background-color .2s,border-color .2s}
+.card{border-radius:18px}
+.tiles button{border-radius:18px}
+.head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:6px 0 20px}
+.head>div{min-width:0}.head h1{font-size:clamp(22px,6.4vw,30px);line-height:1.2;margin:0}.head p{color:var(--mute);font-size:14px;margin-top:2px}
+.acts{display:flex;gap:8px;flex:none}
+.iconbtn{position:relative;width:44px;height:44px;padding:0;margin:0;border-radius:14px;background:var(--card);color:var(--ink);border-color:var(--line);box-shadow:var(--sh)}
+.iconbtn .av{width:100%;height:100%;border:0;border-radius:13px;font-size:16px;color:var(--link);margin:0}
+.badge{position:absolute;top:-5px;right:-5px;min-width:18px;height:18px;padding:0 4px;border-radius:9px;background:var(--danger);color:var(--card);font-size:11px;font-weight:700;line-height:18px}
+.sec-title{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:26px 2px 12px}
+.sgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.scard{flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:4px;min-width:0;margin:0;padding:16px;text-align:left;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:18px;box-shadow:var(--sh);overflow-wrap:anywhere}
+.scard b{font-size:14px;font-weight:700;line-height:1.35}.scard small{font-size:12px;font-weight:500;line-height:1.45;color:var(--mute)}
+.ib{display:flex;flex:none;align-items:center;justify-content:center;width:44px;height:44px;margin-bottom:10px;border-radius:14px;background:var(--soft);color:var(--link)}
+@media(hover:hover){.scard:hover{transform:translateY(-3px);border-color:var(--p);box-shadow:0 18px 32px -18px #247a4566}.iconbtn:hover{border-color:var(--p)}}
+.scard:active,.iconbtn:active,nav button:active{transform:scale(.96);filter:none}
+.signout{width:100%;margin:28px 0 0;padding:14px;background:var(--dsoft);color:var(--danger);border-color:var(--dline)}
+.sub-head{display:flex;align-items:center;gap:14px;margin:12px 0 16px}.sub-head .ib{margin:0;width:50px;height:50px}.sub-head h1{margin:0;font-size:22px;line-height:1.25}.sub-head p{color:var(--mute);font-size:13px}
+.back{background:var(--card);color:var(--ink);border-color:var(--line)}
+.card[data-form]{padding:18px}
+label.check{display:flex;align-items:center;gap:12px;min-height:44px;cursor:pointer}
+.check input{-webkit-appearance:none;appearance:none;order:2;flex:none;width:44px;height:26px;margin:0 0 0 auto;padding:0;border:0;border-radius:13px;background:#8b968f;position:relative;cursor:pointer;transition:background-color .2s}
+.check input::after{content:'';position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0004;transition:transform .2s}
+.check input:checked{background:var(--p)}.check input:checked::after{transform:translateX(18px)}
+.check input:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+/* floating bottom navigation */
+nav{left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));max-width:600px;margin:auto;padding:6px;gap:2px;border:1px solid var(--line);border-radius:22px;box-shadow:0 14px 36px -14px #1f272359}
+nav button{min-width:0;margin:0;padding:8px 0 7px;border-radius:16px;font-size:10.5px;font-weight:600}
+nav button.on{background:var(--p);color:var(--onp);box-shadow:0 8px 18px -10px var(--p)}
+nav button.on svg{animation:pop .3s ease}@keyframes pop{50%{transform:translateY(-2px) scale(1.18)}}
+@media(max-width:359px){nav{left:6px;right:6px;padding:4px;gap:0}nav button{font-size:9.5px}}
+/* toast */
+#msg{display:flex;align-items:center;gap:10px;text-align:left;bottom:calc(92px + env(safe-area-inset-bottom));background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 40px -16px #0006;font-size:14px;animation:toast .3s ease}
+#msg::before{content:'i';flex:none;width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--soft);color:var(--link);font-weight:800;font-size:13px}
+#msg.ok::before{content:'✓';background:var(--p);color:var(--onp)}
+@keyframes toast{from{opacity:0;transform:translateY(12px)}}
+/* loading skeleton */
+.sk{display:block;border-radius:18px;background:linear-gradient(90deg,var(--soft) 25%,var(--card) 50%,var(--soft) 75%);background-size:200% 100%;animation:sk 1.2s linear infinite}@keyframes sk{to{background-position:-200% 0}}
+#view>.sk{animation:sk 1.2s linear infinite}
+@media(min-width:600px){.sgrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}}
+@media(min-width:1100px){.sgrid{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}}
+@media(min-width:800px){nav{left:0;right:auto;top:0;bottom:0;margin:0;width:200px;padding:16px 10px;gap:4px;border:0;border-right:1px solid var(--line);border-radius:0;box-shadow:none}nav button{padding:12px;font-size:15px}#msg{bottom:20px;left:214px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style><script>try{document.documentElement.dataset.t=localStorage.getItem('gwr-theme')||'light'}catch(e){}</script></head><body><main><p id="msg" role="status"></p><div id="view"><span class="sk" style="height:56px;margin-bottom:16px"></span><div class="sgrid"><span class="sk" style="height:132px"></span><span class="sk" style="height:132px"></span><span class="sk" style="height:132px"></span><span class="sk" style="height:132px"></span><span class="sk" style="height:132px"></span><span class="sk" style="height:132px"></span></div></div></main><nav id="nav" hidden></nav>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
@@ -49,7 +99,7 @@ const live=s=>!s.blocked&&(Date.now()<ms(s.paidUntil)||Date.now()<trialEnd(s));
 let auth,db,ref,shop={},products=[],orders=[],tab='Home',sub='',editing=null,filter='All',find='',pfilter='All';
 const blank={name:'',phone:'',whatsapp:'',instagram:'',timing:'',category:'Kirana',theme:'Auto',reviews:true,gallery:false,plan:'Basic',blocked:false};
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-let timer;const say=t=>{msg.textContent=t;clearTimeout(timer);timer=setTimeout(()=>msg.textContent='',5000)};
+let timer;const say=t=>{msg.textContent=t;msg.className=/✅|saved|created|added|updated|removed|published|sent|mode is|page is/i.test(t)&&!/could not|^not /i.test(t)?'ok':'';clearTimeout(timer);timer=setTimeout(()=>msg.textContent='',5000)};
 const keep=()=>{try{localStorage.setItem('gwr',JSON.stringify({shop,products}));return true}catch(e){return false}};
 const run=async f=>{try{await f()}catch(e){say(e.message)}};
 const val=id=>document.getElementById(id).value.trim();
@@ -80,10 +130,10 @@ const tile=(k,t,l=k)=>`<button onclick="show('${t}','${k}')">${ico(k)}${l}</butt
 const stat=(l,v)=>`<div class="card"><span class="mute">${l}</span><b>${v}</b></div>`;
 const tel=p=>String(p||'').replace(/[^0-9+]/g,'');
 const waLink=p=>{let n=String(p||'').replace(/\D/g,'');if(n.length===10)n='91'+n;return 'https://wa.me/'+n};
-const paint=t=>{document.documentElement.dataset.t=t;document.querySelector('[name=theme-color]').content=t==='dark'?'#101512':'#F5F7F2';try{localStorage.setItem('gwr-theme',t)}catch(e){}};
+const paint=t=>{document.documentElement.dataset.t=t;document.querySelector('[name=theme-color]').content=t==='dark'?'#101512':'#F6F8F5';try{localStorage.setItem('gwr-theme',t)}catch(e){}};
 async function put(d){if(DEMO){Object.assign(shop,d);if(!keep())throw new Error('Could not save: photos are too large.')}else await ref.update(d);Object.assign(shop,d)}
 function theme(t){paint(t);document.querySelectorAll('.sw').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===t));run(async()=>{await put({panelTheme:t});say('Theme saved.')})}
-function themes(){const now=document.documentElement.dataset.t;return '<h2>Panel theme</h2><p class="mute">Changes only this dashboard, not your public website.</p><div class="themes">'+[['light','White','#F5F7F2','#76B947','#E2E8DF'],['dark','Black','#101512','#8BCB61','#303B32']].map(([v,n,bg,p,l])=>`<button class="alt sw" data-v="${v}" aria-pressed="${now===v}" onclick="theme('${v}')"><span style="background:${bg};border-color:${l}"><i style="background:${p}"></i></span>${n} theme</button>`).join('')+'</div>'}
+function themes(){const now=document.documentElement.dataset.t;return '<h2>Panel theme</h2><p class="mute">Changes only this dashboard, not your public website.</p><div class="themes">'+[['light','White','#F6F8F5','#247A45','#E5EAE5'],['dark','Black','#101512','#8BCB61','#303B32']].map(([v,n,bg,p,l])=>`<button class="alt sw" data-v="${v}" aria-pressed="${now===v}" onclick="theme('${v}')"><span style="background:${bg};border-color:${l}"><i style="background:${p}"></i></span>${n} theme</button>`).join('')+'</div>'}
 const planInfo=()=>{const paid=Date.now()<ms(shop.paidUntil),end=paid?ms(shop.paidUntil):trialEnd(shop);return{paid,end,days:Math.max(0,Math.ceil((end-Date.now())/864e5))}};
 const published=()=>shop.published!==false;
 const isLive=()=>published()&&(DEMO||live(shop));
@@ -153,11 +203,14 @@ function publish(on){run(async()=>{if(!on&&!confirm('Take your website offline?'
 function draw(force){
 if(!force&&tab==='Products'&&!sub&&document.getElementById('pn'))return list();
 if(!force&&(document.getElementById('name')||view.querySelector('[data-form]')))return;
-nav.hidden=false;nav.innerHTML=['Home','Social','Orders','Products','Website','More'].map(t=>`<button class="${t===tab?'on':''}" ${t===tab?'aria-current="page"':''} onclick="show('${t}')">${ico(t)}<span>${t}</span></button>`).join('');
+nav.hidden=false;
+if(!DEMO&&!('plan' in shop)){view.innerHTML='<span class="sk" style="height:56px;margin-bottom:16px"></span><div class="sgrid"><span class="sk" style="height:132px"></span><span class="sk" style="height:132px"></span><span class="sk" style="height:132px"></span><span class="sk" style="height:132px"></span><span class="sk" style="height:132px"></span><span class="sk" style="height:132px"></span></div>';return}
+nav.innerHTML=['Home','Social','Orders','Products','Website','More'].map(t=>`<button class="${t===tab||(t==='More'&&tab==='Profile')?'on':''}" ${t===tab?'aria-current="page"':''} onclick="show('${t}')">${ico(t)}<span>${t}</span></button>`).join('');
 if(!DEMO&&!live(shop)&&tab!=='Profile'){view.innerHTML='<h1>Free trial ended</h1>'+activateCard()+'<div class="card"><p>Your website is off until payment is approved.</p></div>';return}
-const back=sub?`<button class="alt" onclick="show('${tab}')">${ico('More').replace('<svg','<svg style="display:none"')}← Back</button>`:'';
+const back=sub?`<button class="alt back" onclick="show('${tab}')">← Back</button>`:'';
 const SUB={Enquiries:enquiries,Analytics:analytics,Billing:billing,Domain:domain,Settings:settings,Help:help,Notifications:notifications,Payments:payments,Coupons:coupons,Delivery:deliveryPage,Tax:taxPage,Carts:cartsPage,Policy:policyPage,Maintenance:maintPage};
-let h=SUB[sub]?back+SUB[sub]():tab==='Home'?home():tab==='Orders'?ordersPage():tab==='Profile'?profile():tab==='Social'?socialPage():tab==='More'?morePage():'';
+const head=k=>{const[i,t,d]=PAGE[k];return `<header class="sub-head"><span class="ib">${ico(i)}</span><div><h1>${t}</h1><p>${d}</p></div></header>`};
+let h=SUB[sub]?back+(PAGE[sub]?head(sub)+SUB[sub]().replace(/^<h1>.*?<\/h1>/,''):SUB[sub]()):tab==='Home'?home():tab==='Orders'?ordersPage():tab==='Profile'?profile():tab==='Social'?socialPage():tab==='More'?morePage():'';
 if(tab==='Products')h=`<h1>Products</h1><div class="card"><input id="pn" placeholder="Product name"><input id="pp" type="number" min="0" placeholder="Price in ₹ (selling price)"><input id="po" type="number" min="0" placeholder="Old price (only if on discount)"><input id="pc" placeholder="Category, e.g. Snacks"><input id="pd" placeholder="Description"><input id="ps" type="number" min="0" placeholder="Stock quantity (optional)"><textarea id="pcare" rows="3" placeholder="Plant care: sunlight, water, soil"></textarea><label>Main photo<input id="pf" type="file" accept="image/*" onchange="clearCut()"></label><label>New background<select id="bg" onchange="clearCut()"><option value="#ffffff">White</option><option value="#e4f2dc">Light green</option></select></label><button type="button" class="alt" id="bgBtn" onclick="removeBg()">Remove background</button><div id="cutBox"></div><label>More photos (up to 3)<input id="pm" type="file" accept="image/*" multiple></label><button class="wide" id="addBtn" onclick="add()">Add product</button></div><input aria-label="Search products" placeholder="Search products" value="${esc(find)}" oninput="find=this.value;window.list()"><select aria-label="Filter" onchange="pfilter=this.value;list()">${['All','In stock','Out of stock'].map(x=>`<option ${pfilter===x?'selected':''}>${x}</option>`).join('')}</select><div id="list"></div>`;
 if(tab==='Website'&&!sub){h=`<h1>Website</h1><div class="card row"><span class="tag">${isLive()?'● Live':'○ Offline'}</span><div><a class="btn alt" target="_blank" href="${esc(siteUrl())}">Preview</a><button onclick="publish(${!published()})">${published()?'Unpublish':'Publish'}</button></div></div>`;const f=(k,l)=>`<input id="${k}" placeholder="${l}" aria-label="${l}" value="${esc(shop[k])}">`,sel=(k,a)=>`<select id="${k}" aria-label="${k}">${a.map(x=>`<option ${shop[k]===x?'selected':''}>${x}</option>`).join('')}</select>`;
 h+=picker()+'<div class="card"><b>Website content</b>'+f('name','Shop name')+f('phone','Phone')+f('whatsapp','WhatsApp number')+f('instagram','Instagram ID')+f('timing','Shop timings')+f('tagline','Headline on your website')+f('offer','Offer text')+f('delivery','Delivery charge in ₹')+f('upi','Your UPI ID')+`<label>Sale ends on<input type="date" id="saleEnd" value="${esc(shop.saleEnd)}"></label><textarea id="faq" rows="3" placeholder="One per line: Question | Answer">${esc(shop.faq)}</textarea>`+f('address','Shop address')+f('about','About your shop (2-3 lines)')+f('slogan','Tagline at the bottom of website')+f('brand','Brand color code, like #0f5132 (optional)')+f('video','Video link (YouTube or Instagram)')+['open','close'].map(k=>`<label>${k==='open'?'Opens':'Closes'} at<input type="time" id="${k}" value="${esc(shop[k])}"></label>`).join('')+`<textarea id="reviewText" rows="3" placeholder="Real customer reviews, one per line">${esc(shop.reviewText)}</textarea><label>Logo<input type="file" id="logo" accept="image/*"></label><label>Banner photo<input type="file" id="banner" accept="image/*"></label><label>Gallery (up to 6 photos)<input type="file" id="photos" accept="image/*" multiple></label>`+sel('category',['Kirana','Nursery','Salon','Restaurant','Clothing','Electronics','Mobile Shop','Mobile Repair','Medical','Housekeeping','Home Services','Other'])+sel('theme',['Auto','Green','Black and Gold','Blue'])+
@@ -179,13 +232,20 @@ return `<h1>Social</h1><p class="mute">Add your links. Buttons appear on your we
 <p class="mute">Note: this adds buttons only. Instagram posts do not load automatically on the website.</p>`}
 function saveSocial(){const f=val('facebook'),y=val('youtube');if(f&&!/^https?:\/\//.test(f))return say('Facebook link must start with https://');if(y&&!/^https?:\/\//.test(y))return say('YouTube link must start with https://');saveKeys(['instagram','facebook','youtube','whatsapp'],[],'Social links saved ✅',()=>draw(true))}
 
-function morePage(){const p=planInfo(),on=p.days>0&&published();
-return `<div class="row"><div><span class="mute">Hello there 👋</span><h1 style="margin:0">More</h1></div><span class="mute">${esc(shop.email||'')}</span></div>${activateCard()}
-<div class="card row"><span>Storage</span><span class="mute">Photos are saved inside your account</span></div>
-<h2>Store appearance</h2><div class="tiles">${tile('Website','Website','Design')}</div>
-<h2>Store settings</h2><div class="tiles">${tile('Payments','More','Payment methods')}${tile('Coupons','More','Discount coupons')}${tile('Delivery','More','Shipping & delivery')}${tile('Tax','More','GST & tax')}${tile('Cart','More','Abandoned carts').replace("show('More','Cart')","show('More','Carts')")}${tile('Policy','More','Refund & policies')}</div>
-<h2>Account</h2><div class="tiles">${tile('Domain','More','Manage domains')}${tile('Analytics','More','Analytics')}${tile('Billing','More','Subscription')}${tile('Tutorial','More','Tutorial videos').replace("show('More','Tutorial')","show('Help')")}${tile('Profile','Profile','My profile')}${tile('Help','More','Support')}${tile('Maint','More','Store maintenance').replace("show('More','Maint')","show('More','Maintenance')")}</div>
-<button class="wide alt" style="margin-top:14px" onclick="DEMO?say('Demo mode'):auth.signOut().then(()=>location.reload())">${ico('Out')}Sign out</button>`}
+const STORE_CARDS=[['Payments','Payments','Payment Methods','Cash, UPI and card options'],['Coupons','Coupons','Discount Coupons','Create and manage offers'],['Delivery','Delivery','Shipping & Delivery','Charges, areas and pickup'],['Tax','Tax','GST & Tax','GSTIN and tax rate'],['Cart','Carts','Abandoned Carts','Follow up with shoppers'],['Policy','Policy','Refund & Policies','Refund, shipping and terms']];
+const ACCOUNT_CARDS=[['Domain','Domain','Manage Domains','Request your own domain'],['Analytics','Analytics','Analytics','Orders and popular products'],['Billing','Billing','Subscription','Your plan and renewal'],['Tutorial','Help','Tutorial Videos','Videos coming; guides for now'],['Profile','Profile','My Profile','Photo, name and security'],['Help','Help','Support','Get help from our team'],['Maint','Maintenance','Store Maintenance','Pause your shop for updates']];
+/* page heading for each settings screen: icon, title, description */
+const PAGE=Object.fromEntries([...STORE_CARDS,...ACCOUNT_CARDS].filter(c=>c[0]!=='Tutorial'&&c[0]!=='Profile').map(([i,k,t,d])=>[k,[i,t,d]]));
+const goCard=k=>k==='Profile'?"show('Profile')":`show('More','${k}')`;
+const sCard=([i,k,t,d])=>`<button class="scard" onclick="${goCard(k)}"><span class="ib">${ico(i)}</span><b>${t}</b><small>${d}</small></button>`;
+function morePage(){const n=notes().length;
+return `<header class="head"><div><h1>Store Settings</h1><p>Manage your store preferences</p></div><div class="acts"><button class="iconbtn" aria-label="Notifications${n?' ('+n+')':''}" onclick="show('More','Notifications')">${ico('Notifications')}${n?`<span class="badge">${n}</span>`:''}</button><button class="iconbtn" aria-label="My profile" onclick="show('Profile')">${avatar()}</button></div></header>
+${activateCard()}
+<h2 class="sec-title">Store management</h2><div class="sgrid">${STORE_CARDS.map(sCard).join('')}</div>
+<h2 class="sec-title">Account</h2><div class="sgrid">${ACCOUNT_CARDS.map(sCard).join('')}</div>
+<h2 class="sec-title">Store appearance</h2><div class="sgrid">${sCard(['Website','Website','Design','Website look and content']).replace("show('More','Website')","show('Website','Website')")}</div>
+<p class="mute" style="text-align:center;margin-top:24px">Photos are saved inside your account${shop.email?' · '+esc(shop.email):''}</p>
+<button class="signout" onclick="DEMO?say('Demo mode'):auth.signOut().then(()=>location.reload())">${ico('Out')}Sign out</button>`}
 
 /* Payments */
 function payments(){return `<h1>Payment methods</h1><div class="card" data-form>${chk('cod','Cash on delivery / cash at shop')}${chk('online','UPI / online payment')}${fld('upi','Your UPI ID','placeholder="name@upi"')}${fld('upiName','Name shown on UPI (optional)')}${chk('cardOn','Card payment on delivery (swipe machine)',false)}<p class="mute">Keep at least one method on.</p><button class="wide" onclick="savePay()">Save payment methods</button></div>
@@ -213,7 +273,7 @@ function taxPage(){return `<h1>GST & tax settings</h1><div class="card" data-for
 function saveTax(){const on=document.getElementById('gstOn').checked,g=val('gstin').toUpperCase();if(on&&!/^\d{2}[A-Z]{5}\d{4}[A-Z][A-Z\d]Z[A-Z\d]$/.test(g))return say('Enter a valid 15 character GSTIN.');if(g&&!on&&!/^\d{2}[A-Z]{5}\d{4}[A-Z][A-Z\d]Z[A-Z\d]$/.test(g))return say('Check the GSTIN.');document.getElementById('gstin').value=g;saveKeys(['gstin','gstRate'],['gstOn','gstIncl'],'Tax settings saved ✅')}
 
 /* Abandoned carts */
-function cartsPage(){const l=window.cartDocs||[];return `<h1>Abandoned carts</h1><p class="mute">Shoppers who added items but did not order.</p>${l.map(c=>`<div class="card"><b>${esc(c.name||'Visitor')}</b><div class="mute">${esc(c.items||'')}</div>${c.phone?`<a class="btn alt" target="_blank" rel="noopener" href="${waLink(c.phone)}?text=${encodeURIComponent('Hello, you left items in your cart at '+(shop.name||'our shop')+'. Can we help you complete the order?')}">WhatsApp reminder</a>`:'<span class="tag">No phone number</span>'}<button class="alt" onclick="delCart('${esc(c.id)}')">Remove</button></div>`).join('')||'<div class="card mute">No abandoned carts yet. They will show here once your website starts saving carts.</div>'}`}
+function cartsPage(){const l=window.cartDocs||[];return `<h1>Abandoned carts</h1><p class="mute">Shoppers who added items but did not order.</p>${l.map(c=>`<div class="card"><b>${esc(c.name||'Visitor')}</b><div class="mute">${esc(c.items||'')}</div>${c.phone?`<a class="btn alt" target="_blank" rel="noopener" href="${waLink(c.phone)}?text=${encodeURIComponent('Hello, you left items in your cart at '+(shop.name||'our shop')+'. Can we help you complete the order?')}">WhatsApp reminder</a>`:'<span class="tag">No phone number</span>'}<button class="alt" data-id="${esc(c.id)}" onclick="delCart(this.dataset.id)">Remove</button></div>`).join('')||'<div class="card mute">No abandoned carts yet. They will show here once your website starts saving carts.</div>'}`}
 
 function delCart(id){run(async()=>{await ref.collection('carts').doc(id).delete();say('Removed')})}
 

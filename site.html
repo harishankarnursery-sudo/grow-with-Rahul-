@@ -93,6 +93,18 @@ body[data-l="3"] .grid .card{position:relative}body[data-l="3"] .grid .card .off
 .maint{min-height:70vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px}.maint .ico2{font-size:70px}
 .cpn{display:flex;gap:6px}.cpn input{margin:0}.cpn button{margin:0;white-space:nowrap}.ok{color:#1d7a3a;font-weight:700}.bad{color:#b3261e;font-weight:700}
 .ct{display:flex;gap:14px;align-items:center;text-decoration:none;color:inherit;overflow-wrap:anywhere}.ct svg{flex:none;color:var(--a)}.ctsoc{display:flex;gap:14px;justify-content:center;margin:14px}.ctsoc a{width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--a);color:var(--on)}
+
+/* premium templates 4-6 */
+:is(body[data-l="4"],body[data-l="5"],body[data-l="6"]) header{position:sticky;top:0;z-index:4;padding:14px;border-radius:0 0 24px 24px;background:linear-gradient(140deg,var(--a),var(--d));box-shadow:0 10px 24px -14px #000a}
+:is(body[data-l="4"],body[data-l="5"],body[data-l="6"]) header .brand{color:var(--hd)}
+:is(body[data-l="4"],body[data-l="5"],body[data-l="6"]) .hero{margin:12px;border-radius:24px;overflow:hidden;min-height:340px;box-shadow:0 16px 34px -18px #000a}
+:is(body[data-l="4"],body[data-l="5"],body[data-l="6"]) .box{border:1px solid var(--line);border-radius:22px}
+:is(body[data-l="4"],body[data-l="5"],body[data-l="6"]) .card{border-radius:20px;border:1px solid var(--line);box-shadow:0 12px 26px -16px #0007}
+:is(body[data-l="4"],body[data-l="5"],body[data-l="6"]) .cats button{background:var(--s);color:var(--a);border:1.5px solid var(--line)}
+:is(body[data-l="4"],body[data-l="5"],body[data-l="6"]) .trust div{border:1px solid var(--line)}
+body[data-l="4"]{--a:#14603f!important;--t:#e8f1e6!important;--bg:#f6f4ee!important;--s:#fff!important;--ink:#17231d!important;--on:#fff!important;--d:#0b1f17;--hd:#fff;--line:#e2bf6a}
+body[data-l="5"]{--a:#d9b45a!important;--t:#201b10!important;--bg:#0c0b09!important;--s:#17140f!important;--ink:#f5efe0!important;--on:#1b1404!important;--d:#8a6a1f;--hd:#1b1404;--line:#8f7230}
+body[data-l="6"]{--a:#d6336c!important;--t:#fff0d9!important;--bg:#fffaf5!important;--s:#fff!important;--ink:#2a1830!important;--on:#fff!important;--d:#f08c2e;--hd:#fff;--line:#ffc078}
 </style></head><body><main id="app">Loading…</main><div id="bar" hidden><button onclick="openCart()"></button></div><dialog id="dlg"></dialog>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
@@ -136,7 +148,7 @@ const LOOK={Nursery:['#0f2d1f','#ece4cc','#f7f2e7','#14241b','#fffdf8'],Clothing
 document.body.dataset.c=shop.category;['--bg','--ink','--s','--on'].forEach(k=>document.body.style.removeProperty(k));
 if(L){th.splice(0,2,L[0],L[1]);document.body.style.setProperty('--bg',L[2]);document.body.style.setProperty('--ink',L[3]);document.body.style.setProperty('--s',L[4]);document.body.style.setProperty('--on',L[5]||'#fff')}
 document.body.style.setProperty('--a',/^#[0-9a-f]{6}$/i.test(shop.brand||'')?shop.brand:th[0]);
-const LY=String(DEMO&&PV.get('l')||shop.layout||'');if(/^[123]$/.test(LY))document.body.dataset.l=LY;else delete document.body.dataset.l;
+const LY=String(DEMO&&PV.get('l')||shop.layout||'');if(/^[1-6]$/.test(LY))document.body.dataset.l=LY;else delete document.body.dataset.l;
 const ORDER=LY==='1'?['about',...c.secs.filter(k=>k!=='about')]:LY==='3'?['products',...c.secs.filter(k=>k!=='products')]:c.secs;document.body.style.setProperty('--t',th[1]);document.title=shop.name||'Shop';
 if(!document.getElementById('fnt'))document.head.insertAdjacentHTML('beforeend',`<link id="fnt" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=${c.font.replace(/ /g,'+')}:wght@700&display=swap"><style>h1,h2,.brand{font-family:'${c.font}',serif}</style>`);
 const cats=['All',...new Set(items.map(p=>p.cat).filter(Boolean))],h2=x=>`<h2>${x}</h2>`;

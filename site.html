@@ -118,9 +118,22 @@ body[data-l="7"] .box{background:linear-gradient(#0000,#0a2c22ee);color:#fff;bor
 body[data-l="7"] .sale7{margin:12px;border-radius:20px;padding:16px;text-align:center;background:linear-gradient(135deg,#ffcf6b,#ff9d4d);color:#3b1d00;font-weight:800;font-size:20px}
 body[data-l="7"] .sale7 small{display:block;font-size:11px}
 body[data-l="7"] .grid{grid-template-columns:1fr 1fr;gap:10px;padding:8px 12px}
-body[data-l="7"] .card{border-radius:18px;text-align:left;box-shadow:0 10px 22px -14px #0007;padding:8px}body[data-l="7"] .card img{border-radius:14px}
+body[data-l="7"] .card{border-radius:18px!important;text-align:left;box-shadow:0 10px 22px -14px #0007;padding:8px}body[data-l="7"] .card img{border-radius:14px}
 body[data-l="7"] .card button{width:100%;margin:6px 0 0;background:#fff;color:#0f4a37;border:1.5px solid #0f4a37;border-radius:10px}
 .r7{display:flex;gap:8px;overflow-x:auto}.r7 button{min-width:120px;background:var(--s);color:var(--ink);border:1px solid #ddd;border-radius:14px;padding:8px}.r7 img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px}.r7 b{display:block}
+
+body[data-l="7"] main{padding-bottom:110px}
+body[data-l="7"] .n7 header{display:block;padding:14px}
+.t7{display:flex;align-items:center;gap:10px;color:#fff;font-size:20px}.t7 b{flex:1}.t7 img{width:38px;height:38px;border-radius:50%;object-fit:cover}body[data-l="7"] .t7 button{background:none;box-shadow:none;padding:0;font-size:24px}
+.n7 header small{color:#fff}body[data-l="7"] .n7 header input{border:0;border-radius:14px;margin:12px 0 8px;background:#fff;color:#17231d}
+body[data-l="7"] .of7{margin:12px;text-align:center;background:#fbefcc;color:#17231d;border:1px dashed #b98f30;border-radius:12px;padding:10px;font-weight:700}
+.ban7{margin:12px;min-height:250px;border-radius:20px;padding:18px;display:flex;flex-direction:column;justify-content:flex-end;color:#fff;background:linear-gradient(120deg,#14603f,#c29a3c) center/cover}body[data-l="7"] .ban7 h1{font:800 24px Mulish,sans-serif}
+.tr7{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 12px}.tr7 div{background:#fff;border-radius:14px;padding:10px 4px;text-align:center;font-size:12px;font-weight:700}
+body[data-l="7"] .n7 h2{text-align:left;margin:20px 14px 8px;font:800 18px Mulish,sans-serif}body[data-l="7"] .n7 h2:after{display:none}
+.sh7{margin:20px 12px;padding:4px 16px 16px;border-radius:20px;border:1px solid #d9b45a;background:linear-gradient(150deg,#0f4a37,#0a2c22);color:#fff}body[data-l="7"] .n7 .sh7 h2{margin:14px 0 8px;color:#f4dc9b}.sh7 p{margin:7px 0}.sh7 div{display:flex;gap:8px;margin-top:12px}.sh7 a{flex:1;text-align:center;background:#d9b45a;color:#1b1404;font-weight:800;text-decoration:none;border-radius:12px;padding:10px 2px;font-size:13px}
+.wa7{position:fixed;right:14px;bottom:92px;z-index:3;background:#25d366;color:#04230f;font-weight:800;border-radius:30px;padding:11px 16px;text-decoration:none}
+.nv7{position:fixed;left:8px;right:8px;bottom:8px;max-width:744px;margin:auto;z-index:5;display:flex;background:#0a2c22;border-radius:22px;padding:6px}body[data-l="7"] .nv7 button{flex:1;margin:0;padding:6px 0;background:none;box-shadow:none;color:#cfe0d6;font-size:11px;border-radius:16px}body[data-l="7"] .nv7 button:first-child{background:#d9b45a;color:#1b1404}
+body[data-l="7"] #bar{bottom:88px!important;z-index:6}
 </style></head><body><main id="app">Loading…</main><div id="bar" hidden><button onclick="openCart()"></button></div><dialog id="dlg"></dialog>
 <script>if(/[?&]cat=/.test(location.search))document.write('<script src="demo-photos.js"><\/script>')</script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -165,7 +178,7 @@ const LOOK={Nursery:['#0f2d1f','#ece4cc','#f7f2e7','#14241b','#fffdf8'],Clothing
 document.body.dataset.c=shop.category;['--bg','--ink','--s','--on'].forEach(k=>document.body.style.removeProperty(k));
 if(L){th.splice(0,2,L[0],L[1]);document.body.style.setProperty('--bg',L[2]);document.body.style.setProperty('--ink',L[3]);document.body.style.setProperty('--s',L[4]);document.body.style.setProperty('--on',L[5]||'#fff')}
 document.body.style.setProperty('--a',/^#[0-9a-f]{6}$/i.test(shop.brand||'')?shop.brand:th[0]);
-const LY=String(DEMO&&PV.get('l')||shop.layout||'');if(/^[1-7]$/.test(LY))document.body.dataset.l=LY;else delete document.body.dataset.l;
+const LY=String(DEMO?(PV.has('l')?PV.get('l'):'7'):(shop.layout===undefined||shop.layout===''?'7':shop.layout));if(/^[1-7]$/.test(LY))document.body.dataset.l=LY;else delete document.body.dataset.l;
 const ORDER=LY==='1'?['about',...c.secs.filter(k=>k!=='about')]:LY==='3'?['products',...c.secs.filter(k=>k!=='products')]:c.secs;document.body.style.setProperty('--t',th[1]);document.title=shop.name||'Shop';
 if(!document.getElementById('fnt'))document.head.insertAdjacentHTML('beforeend',`<link id="fnt" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=${c.font.replace(/ /g,'+')}:wght@700&display=swap"><style>h1,h2,.brand{font-family:'${c.font}',serif}</style>`);
 const cats=['All',...new Set(items.map(p=>p.cat).filter(Boolean))],h2=x=>`<h2>${x}</h2>`;
@@ -180,7 +193,7 @@ about:shop.about?`${h2('About us')}<p style="padding:0 18px;text-align:center">$
 gallery:shop.gallery&&shop.photos?.length?`${h2('Gallery')}<div class="grid">${shop.photos.map(x=>`<img src="${esc(x)}" alt="Shop photo" loading="lazy">`).join('')}</div>`:'',
 how:`${h2('How to order')}<div class="note">Add to cart, fill your details, place the order.</div>`,
 reviews:shop.reviews&&shop.reviewText?`${h2('Customer reviews')}${shop.reviewText.split('\n').filter(Boolean).map(r=>`<p class="note">${esc(r)}</p>`).join('')}`:''};
-if(tier()<2)S.gallery=S.book='';(shop.hide||[]).forEach(k=>{if(k!=='products')S[k]=''});
+if(LY==='7')S.cats='';if(tier()<2)S.gallery=S.book='';(shop.hide||[]).forEach(k=>{if(k!=='products')S[k]=''});
 app.innerHTML=`${DEMO?`<div class="cats">${Object.keys(CATS).map(k=>`<button onclick="location.search='?cat=${encodeURIComponent(k)}'">${k}</button>`).join('')}</div>`:''}
 ${shop.offer?`<div class="top">${esc(shop.offer)}</div>`:''}<header>${shop.logo?`<img id="logo" src="${esc(shop.logo)}" alt="">`:''}<div class="brand">${esc(shop.name)}</div></header>
 <div class="hero ${c.hero}" ${shop.banner?`style="background-image:url('${esc(shop.banner)}')"`:''}>${shop.banner?'':`<span class="ico">${c.icon}</span>`}<div class="box"><p>${esc(shop.category)}${o===null?'':o?' · 🟢 Open now':' · 🔴 Closed now'}</p><h1>${esc(shop.tagline||c.line)}</h1>${hasW()?`<a class="btn" href="${wa('Hello')}">WhatsApp</a>`:''}${hasP()?`<a class="btn" href="tel:${num(shop.phone)}">Call</a>`:''}${shop.address?`<a class="btn" href="https://maps.google.com/?q=${encodeURIComponent(shop.address)}">Directions</a>`:''}<button onclick="share()">Share</button></div></div>
@@ -203,10 +216,18 @@ else if(m=v.match(/instagram\.com\/(reel|p)\/([\w-]+)/))u='https://www.instagram
 return u?`<h2>Watch our video</h2><iframe class="vid ${m[2]?'ig':''}" src="${u}" title="Shop video" loading="lazy" allowfullscreen></iframe>`:''}
 function view(id){queueMicrotask(()=>rel7(id));const p=items.find(x=>x.id===id);dlg.innerHTML=`${p.photo?`<img src="${esc(p.photo)}" alt="" style="width:100%;border-radius:14px">`:''}<h1>${esc(p.name)}</h1><p><b>₹${esc(p.price)}</b></p><p>${esc(p.desc)}</p>${p.more?.length?`<div class="more">${p.more.map(x=>`<div><img src="${esc(x)}" alt="${esc(p.name)}"></div>`).join('')}</div>`:''}${p.care?`<p class="note" style="margin:8px 0;white-space:pre-line"><b>Plant care</b><br>${esc(p.care)}</p>`:''}<p>${p.out?'Out of stock':'✅ Available'}</p>${p.out?'':`<button onclick="qty('${p.id}',1);openCart2()">Buy now</button><button onclick="qty('${p.id}',1);dlg.close()">Add to cart</button>`}${hasW()?`<a class="btn" href="${wa('I want to know about '+p.name)}">Enquire</a>`:''}<button onclick="dlg.close()">Close</button>${items.length>1?`<h3>You may also like</h3><div class="more">${items.filter(x=>x.id!==id&&!x.out).sort((a,b)=>(b.cat===p.cat)-(a.cat===p.cat)).map(x=>`<div onclick="view('${x.id}')">${x.photo?`<img src="${esc(x.photo)}" alt="">`:`<div class="ph">${look().icon}</div>`}<b>${esc(x.name)}</b><br>₹${esc(x.price)}</div>`).join('')}</div>`:''}`;if(!dlg.open)dlg.showModal();dlg.scrollTop=0}
 function openCart2(){dlg.close();openCart()}
-function deco7(){if(document.body.dataset.l!=='7')return;const h=app.querySelector('header'),hero=app.querySelector('.hero');if(!h||app.querySelector('.s7'))return;
-const cs=[...new Set(items.map(x=>x.cat).filter(Boolean))];
-h.insertAdjacentHTML('beforeend',`<div class="s7"><input placeholder="Search products" aria-label="Search products" oninput="const s=document.getElementById('q');if(s){s.value=this.value;list()}" onchange="document.getElementById('grid')?.scrollIntoView()"><div class="c7">${cs.map(c=>{const ph=items.find(x=>x.cat===c&&x.photo)?.photo;return `<button data-c="${esc(c)}" onclick="cat=this.dataset.c;list();document.getElementById('grid').scrollIntoView()"><i ${ph?`style="background-image:url('${esc(ph)}')"`:''}></i>${esc(c)}</button>`}).join('')}</div></div>`);
-if(hero&&shop.offer)hero.insertAdjacentHTML('afterend',`<div class="sale7"><small>SPECIAL OFFER</small>${esc(shop.offer)}</div>`)}
+function deco7(){if(document.body.dataset.l!=='7'||app.querySelector('.maint')||app.querySelector('.n7'))return;
+const cs=[...new Set(items.map(x=>x.cat).filter(Boolean))],off=Math.max(0,...items.map(p=>p.old>p.price?Math.round(100-p.price*100/p.old):0)),go="document.getElementById('grid').scrollIntoView()",map='https://maps.google.com/?q='+encodeURIComponent(shop.address||'');
+document.getElementById('dock')?.remove();
+app.innerHTML=`<div class="n7"><header><div class="t7">${shop.logo?`<img src="${esc(shop.logo)}" alt="">`:'☰'}<b>${esc(shop.name)}</b><button onclick="openCart()" aria-label="Cart">🛒</button></div>${shop.homeDel===false?'':'<small>⚡ Home delivery available</small>'}<input id="q" placeholder="Search products" aria-label="Search products" oninput="list()"><div class="c7">${cs.map(c=>{const ph=items.find(x=>x.cat===c&&x.photo)?.photo;return `<button data-c="${esc(c)}" onclick="cat=this.dataset.c;list();${go}"><i ${ph?`style="background-image:url('${esc(ph)}')"`:''}></i>${esc(c)}</button>`}).join('')}</div></header>
+${off?`<div class="sale7">MEGA SALE<small>Chuninda items par ${off}% tak ki chhoot</small></div>`:''}${shop.offer?`<div class="of7">🎁 ${esc(shop.offer)}</div>`:''}
+<div class="ban7" ${shop.banner?`style="background-image:linear-gradient(#0000 45%,#0a2c22ee),url('${esc(shop.banner)}')"`:''}><small>${esc(shop.category)}</small><h1>${esc(shop.tagline||look().line)}</h1></div>
+<div class="tr7"><div>🚚<br>${shop.homeDel===false?'Pick up':'Home delivery'}</div><div>✅<br>Fresh quality</div><div>💳<br>${shop.online===false?'Cash':'UPI / Cash'}</div></div>
+<h2>Featured Products</h2><div class="grid" id="grid"></div>
+${shop.about?`<h2>About us</h2><p style="padding:0 14px">${esc(shop.about)}</p>`:''}
+<div class="sh7"><h2>${esc(shop.name)}</h2>${shop.address?`<p>📍 ${esc(shop.address)}</p>`:''}${hasP()?`<p>📞 ${esc(shop.phone)}</p>`:''}${shop.timing?`<p>🕘 ${esc(shop.timing)}</p>`:''}<div>${hasP()?`<a href="tel:${num(shop.phone)}">📞 Call</a>`:''}${hasW()?`<a href="${wa('Hello')}">💬 WhatsApp</a>`:''}${shop.address?`<a href="${map}" target="_blank" rel="noopener">🗺️ Direction</a>`:''}</div></div><span id="cd" hidden></span>
+${hasW()?`<a class="wa7" href="${wa('Hello')}">💬 WhatsApp</a>`:''}<nav class="nv7"><button onclick="cat='All';list();scrollTo(0,0)">⌂<br>Home</button><button onclick="document.querySelector('.c7').scrollIntoView({block:'center'});scrollTo(0,0)">▦<br>Categories</button><button onclick="openCart()">🛒<br>Cart</button><button onclick="document.querySelector('.sh7').scrollIntoView()">📞<br>Contact</button></nav></div>`;
+cat='All';list()}
 function rel7(id){if(document.body.dataset.l!=='7')return;const o=items.filter(x=>x.id!==id).slice(0,6);if(!o.length)return;
 dlg.insertAdjacentHTML('beforeend',`<h3 style="margin:14px 0 8px">Aur bhi products</h3><div class="r7">${o.map(x=>`<button data-i="${esc(x.id)}" onclick="dlg.close();view(this.dataset.i)">${x.photo?`<img src="${esc(x.photo)}" alt="">`:''}<b>${esc(x.name)}</b>₹${esc(x.price)}</button>`).join('')}</div>`)}
 function list(){const t=q.value.toLowerCase();grid.innerHTML=items.filter(p=>(cat==='All'||p.cat===cat)&&p.name.toLowerCase().includes(t)).sort((x,y)=>sort?(x.price-y.price)*sort:0).map(p=>{const off=p.old>p.price?Math.round(100-p.price*100/p.old):0;

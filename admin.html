@@ -1,14 +1,11 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Admin | Grow with Rahul</title>
 <style>
 *{box-sizing:border-box;margin:0}body{background:#000;color:#eef7ea;font:16px/1.5 system-ui,sans-serif}
-main{max-width:620px;margin:auto;padding:16px 16px 70px}h1{font-size:22px;color:#8cf02a;margin:14px 0 8px}h2{font-size:15px;color:#8cf02a;margin:16px 0 6px}
-input,select{width:100%;padding:11px;margin:5px 0;background:#0c1609;color:#fff;border:1px solid #2f5a22;border-radius:8px;font:inherit}
+main{max-width:560px;margin:auto;padding:16px 16px 60px}h1{font-size:22px;color:#8cf02a;margin:14px 0 8px}
+input{width:100%;padding:11px;margin:5px 0;background:#0c1609;color:#fff;border:1px solid #2f5a22;border-radius:8px;font:inherit}
 button{padding:10px 14px;margin:4px 4px 4px 0;background:#8cf02a;color:#032100;border:0;border-radius:8px;font:600 15px system-ui;cursor:pointer}
 button.alt{background:none;color:#8cf02a;border:1px solid #2f5a22}button.red{background:#5a1a1a;color:#ffb4b4}
 .card{border:1px solid #23421a;border-radius:12px;padding:14px;margin:10px 0;overflow-wrap:anywhere}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}.stats div{border:1px solid #23421a;border-radius:12px;padding:10px 6px;text-align:center;font-size:12px;color:#9fb59a}.stats b{display:block;font-size:22px;color:#eef7ea}
-.row{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid #162a10;padding:5px 0;font-size:14px}.row span:first-child{color:#9fb59a}.row span:last-child{text-align:right}
-.tag{display:inline-block;border-radius:99px;padding:1px 9px;font-size:12px;font-weight:700;background:#16300f}
 a{color:#8cf02a}#msg{color:#ffd166;min-height:24px}
 </style></head><body><main><p id="msg" role="status"></p><div id="view"></div></main>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -20,17 +17,13 @@ const config=window.FB;
 const ms=t=>t?.toMillis?t.toMillis():0;
 const trialEnd=s=>(s.trialStart===null?Date.now():ms(s.trialStart))+3*864e5;
 const live=s=>!s.blocked&&(Date.now()<ms(s.paidUntil)||Date.now()<trialEnd(s));
+
 const ADMIN="harishankarnursery@gmail.com";
-const PRICE={Basic:199,Standard:399,Pro:499,Premium:999};
 const $=id=>document.getElementById(id);
-const say=t=>{$('msg').textContent=t;if(t)scrollTo(0,0)};
+const say=t=>$('msg').textContent=t;
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const run=async f=>{try{await f()}catch(e){say(e.message)}};
-const money=n=>'₹'+Number(n||0).toLocaleString('en-IN');
-const dt=t=>t?new Date(t).toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'short'}):'Not recorded';
-const ago=t=>{if(!t)return'Never seen';const m=Math.floor((Date.now()-t)/6e4);if(m<1)return'Just now';if(m<60)return m+' min ago';const h=Math.floor(m/60);if(h<24)return h+' hr ago';return Math.floor(h/24)+' day(s) ago'};
-const left=s=>{const paid=Date.now()<ms(s.paidUntil),end=paid?ms(s.paidUntil):trialEnd(s),l=end-Date.now();if(l<=0)return'Ended';const m=Math.floor(l/6e4),d=Math.floor(m/1440),h=Math.floor(m%1440/60);return(d?d+' day'+(d===1?'':'s')+' ':'')+h+' hr '+(m%60)+' min'};
-let auth,db,shops=[],pays={},stats={},open=null,filter='All';
+let auth,db,shops=[],pays={};
 
 function login(){
   $('view').innerHTML='<h1>Admin login</h1><input id="em" type="email" placeholder="Email"><input id="pw" type="password" placeholder="Password"><button onclick="signin()">Log in</button>';
@@ -41,86 +34,47 @@ async function load(){
   say('Loading...');
   const q=await db.collection('shops').get();
   shops=q.docs.map(d=>({id:d.id,...d.data()}));
-  pays={};stats={};
+  pays={};
   await Promise.all(shops.map(async s=>{
-    const R=db.collection('shops').doc(s.id);
-    const [p,pr,o]=await Promise.all([R.collection('payments').get(),R.collection('products').get(),R.collection('orders').get()]);
+    const p=await db.collection('shops').doc(s.id).collection('payments').get();
     pays[s.id]=p.docs.map(d=>({id:d.id,...d.data()}));
-    const od=o.docs.map(d=>d.data()),sales=od.filter(x=>!String(x.items||'').startsWith('BOOKING:')&&x.status!=='Cancelled');
-    stats[s.id]={products:pr.size,orders:sales.length,enq:od.length-od.filter(x=>!String(x.items||'').startsWith('BOOKING:')).length,sales:sales.reduce((a,x)=>a+Number(x.total||0),0)};
   }));
   say('');draw();
 }
 
-const isPend=s=>(pays[s.id]||[]).some(p=>p.status==='Pending');
-const state=s=>s.blocked?'Blocked':Date.now()<ms(s.paidUntil)?'Paid':live(s)?'Trial':'Expired';
-const icon={Paid:'🟢',Trial:'🟡',Expired:'🔴',Blocked:'⛔'};
-const row=(a,b)=>'<div class="row"><span>'+a+'</span><span>'+b+'</span></div>';
-
-function summary(){
-  const c=k=>shops.filter(s=>state(s)===k).length,today=shops.filter(s=>ms(s.trialStart)>Date.now()-864e5).length,pend=shops.filter(isPend).length;
-  const t=shops.reduce((a,s)=>a+(stats[s.id]?.sales||0),0);
-  return '<div class="stats"><div><b>'+shops.length+'</b>Total shops</div><div><b>'+c('Paid')+'</b>Paid</div><div><b>'+c('Trial')+'</b>On trial</div><div><b>'+c('Expired')+'</b>Expired</div><div><b>'+c('Blocked')+'</b>Blocked</div><div><b>'+today+'</b>New today</div></div>'+
-  '<div class="card">Pending payments: <b>'+pend+'</b><br>Total sales on all shops: <b>'+money(t)+'</b></div>';
-}
-
 function card(s){
-  const st=state(s),S=stats[s.id]||{},P=(pays[s.id]||[]).find(p=>p.status==='Pending'),isOpen=open===s.id;
-  let h='<div class="card"><div onclick="toggle(\''+esc(s.id)+'\')" style="cursor:pointer"><b>'+esc(s.name||'(no name)')+'</b> <span class="tag">'+icon[st]+' '+st+'</span>'+(P?' <span class="tag" style="background:#5a4a00">Payment pending</span>':'')+'<br><span style="color:#9fb59a;font-size:14px">'+esc(s.email)+' · '+esc(s.plan)+' · Last seen: '+ago(ms(s.lastSeen))+'</span></div>';
-  if(P)h+='<h2>Pending: '+esc(P.plan)+', '+esc(P.months||1)+' month(s), '+money(P.amount)+'</h2>'+row('UTR',esc(P.utr))+row('Sent on',dt(ms(P.at)))+'<button onclick="approve(\''+esc(s.id)+'\',\''+esc(P.id)+'\')">Approve payment</button><button class="red" onclick="reject(\''+esc(s.id)+'\',\''+esc(P.id)+'\')">Reject</button>';
-  if(isOpen){
-    h+='<h2>Owner</h2>'+row('Owner name',esc(s.ownerName||'Not added'))+row('Login Gmail',esc(s.email))+row('Phone',esc(s.phone||'Not added'))+row('WhatsApp',esc(s.whatsapp||'Not added'))+row('Instagram',esc(s.instagram||'Not added'))+
-    '<h2>Shop</h2>'+row('Category',esc(s.category))+row('Address',esc(s.address||'Not added'))+row('Created',dt(ms(s.trialStart)))+row('Last seen in panel',s.lastSeen?dt(ms(s.lastSeen))+' ('+ago(ms(s.lastSeen))+')':'Never')+row('Website','<a href="site.html?shop='+esc(s.id)+'" target="_blank">'+(s.published===false?'Unpublished':'Open site')+'</a>')+row('Own domain',esc(s.domain||'None'))+
-    '<h2>Activity</h2>'+row('Products',S.products??0)+row('Orders',S.orders??0)+row('Enquiries',S.enq??0)+row('Total sales',money(S.sales))+
-    '<h2>Plan</h2>'+row('Plan',esc(s.plan))+row('Status',icon[st]+' '+st)+row('Time left',left(s))+row('Plan ends',dt(Date.now()<ms(s.paidUntil)?ms(s.paidUntil):trialEnd(s)))+
-    '<h2>Controls</h2><select id="pl-'+esc(s.id)+'">'+Object.keys(PRICE).map(p=>'<option '+(p===s.plan?'selected':'')+'>'+p+'</option>').join('')+'</select><button class="alt" onclick="setPlan(\''+esc(s.id)+'\')">Change plan</button><br>'+
-    '<button class="alt" onclick="addDays(\''+esc(s.id)+'\',3)">+3 days</button><button class="alt" onclick="addDays(\''+esc(s.id)+'\',7)">+7 days</button><button class="alt" onclick="addDays(\''+esc(s.id)+'\',30)">+30 days</button><button class="alt red" onclick="addDays(\''+esc(s.id)+'\',-1)">End now</button><br>'+
-    '<button class="alt" onclick="setBlocked(\''+esc(s.id)+'\','+!s.blocked+')">'+(s.blocked?'Unblock':'Block')+'</button>'+
-    '<h2>Payments</h2>'+((pays[s.id]||[]).sort((a,b)=>ms(b.at)-ms(a.at)).map(p=>row(esc(p.plan)+' '+money(p.amount)+' · '+esc(p.status),dt(ms(p.at))+'<br>UTR '+esc(p.utr))).join('')||'<p style="color:#9fb59a">No payments yet.</p>');
-  }else h+='<p style="color:#9fb59a;font-size:13px;margin-top:6px">Tap to see all details</p>';
-  return h+'</div>';
+  const P=pays[s.id].find(p=>p.status==='Pending');
+  return '<div class="card"><b>'+esc(s.name||'(no name)')+'</b> '+(live(s)?(Date.now()<ms(s.paidUntil)?'🟢 Paid':'🟡 Trial'):'🔴 Off')+'<br>Email verified ✅'+'<br>'+esc(s.email)+'<br>'+esc(s.phone)+', plan: '+esc(s.plan)+
+  '<br><a href="site.html?shop='+esc(s.id)+'" target="_blank">View site</a><br>'+
+  (P?'<b>Pending: '+esc(P.plan)+', ₹'+esc(P.amount)+'</b><br>UTR: '+esc(P.utr)+'<br><button onclick="approve(\''+esc(s.id)+'\',\''+esc(P.id)+'\')">Approve payment</button><button class="red" onclick="reject(\''+esc(s.id)+'\',\''+esc(P.id)+'\')">Reject</button>'
+  :'<button class="alt" onclick="setBlocked(\''+esc(s.id)+'\','+!s.blocked+')">'+(s.blocked?'Unblock':'Block')+'</button>')+'</div>';
 }
-function toggle(id){open=open===id?null:id;draw()}
 
 function draw(){
-  const q=($('q')||{}).value||'';
-  const list=shops.filter(s=>(filter==='All'||state(s)===filter||(filter==='Pending'&&isPend(s)))&&(!q||(s.name+' '+s.email+' '+s.phone+' '+s.ownerName).toLowerCase().includes(q.toLowerCase()))).sort((a,b)=>isPend(b)-isPend(a)||ms(b.lastSeen)-ms(a.lastSeen));
-  $('view').innerHTML='<h1>Admin panel</h1>'+summary()+
-  '<input id="q" placeholder="Search name, Gmail or phone" value="'+esc(q)+'" oninput="draw();document.getElementById(\'q\').focus()">'+
-  ['All','Pending','Paid','Trial','Expired','Blocked'].map(f=>'<button class="'+(f===filter?'':'alt')+'" onclick="filter=\''+f+'\';draw()">'+f+'</button>').join('')+
-  '<h1>Shops ('+list.length+')</h1>'+(list.map(card).join('')||'<p>No shops here.</p>')+
+  const pend=shops.filter(s=>pays[s.id].some(p=>p.status==='Pending'));
+  const rest=shops.filter(s=>!pend.includes(s));
+  $('view').innerHTML='<h1>Pending payments ('+pend.length+')</h1>'+(pend.map(card).join('')||'<p>No pending payments.</p>')+
+  '<h1>Other shops ('+rest.length+')</h1>'+(rest.map(card).join('')||'<p>None yet.</p>')+
   '<button class="alt" onclick="run(load)">Refresh</button><button class="alt" onclick="auth.signOut()">Log out</button>';
-  const e=$('q');if(e&&q){e.setSelectionRange(q.length,q.length)}
 }
 
 function approve(sid,pid){run(async()=>{
   const P=pays[sid].find(p=>p.id===pid);
   const mo=Number(P.months||1);
-  if(Number(P.amount)!==({Basic:{1:199,6:1049,12:1799},Standard:{1:399,6:2099,12:3599},Pro:{1:499,6:2649,12:4499},Premium:{1:999,6:5249,12:8999}}[P.plan]||{})[mo])return say('Amount does not match the plan. Reject it.');
-  if(!confirm('Approve '+P.plan+' plan, '+money(P.amount)+'? Check that the money reached your UPI first.'))return;
+  if(Number(P.amount)!==({Basic:{1:199,6:1049,12:1799},Standard:{1:399,6:2099,12:3599},Pro:{1:499,6:2649,12:4499}}[P.plan]||{})[mo])return say('Amount does not match the plan. Reject it.');
   const ref=db.collection('shops').doc(sid);
   const from=Math.max(Date.now(),ms(shops.find(s=>s.id===sid).paidUntil));
   const batch=db.batch();
   batch.update(ref,{blocked:false,plan:P.plan,paidUntil:firebase.firestore.Timestamp.fromMillis(from+(mo===12?365:30*mo)*864e5)});
   batch.update(ref.collection('payments').doc(pid),{status:'Approved'});
   await batch.commit();
-  await load();say('Shop is live for 30 days.');
+  await load();say('Shop is live for '+mo+' month(s).');
 })}
 function reject(sid,pid){run(async()=>{
-  if(!confirm('Reject this payment?'))return;
   await db.collection('shops').doc(sid).collection('payments').doc(pid).update({status:'Rejected'});
   await load();say('Rejected.');
 })}
-function setBlocked(sid,v){run(async()=>{if(v&&!confirm('Block this shop? Its website will go offline.'))return;await db.collection('shops').doc(sid).update({blocked:v});await load();say(v?'Shop blocked.':'Shop unblocked.')})}
-function setPlan(sid){run(async()=>{const p=$('pl-'+sid).value;if(!confirm('Change plan to '+p+'?'))return;await db.collection('shops').doc(sid).update({plan:p});await load();say('Plan changed to '+p+'.')})}
-function addDays(sid,n){run(async()=>{
-  const s=shops.find(x=>x.id===sid);
-  if(n<0){if(!confirm('End this shop plan right now?'))return;await db.collection('shops').doc(sid).update({paidUntil:firebase.firestore.Timestamp.fromMillis(Date.now()-1000),trialStart:firebase.firestore.Timestamp.fromMillis(Date.now()-4*864e5)});await load();return say('Plan ended.')}
-  if(!confirm('Add '+n+' days to this shop?'))return;
-  const end=Math.max(Date.now(),ms(s.paidUntil),trialEnd(s));
-  await db.collection('shops').doc(sid).update({paidUntil:firebase.firestore.Timestamp.fromMillis(end+n*864e5)});
-  await load();say(n+' days added.');
-})}
+function setBlocked(sid,v){run(async()=>{await db.collection('shops').doc(sid).update({blocked:v});await load()})}
 
 if(!config.apiKey){$('view').innerHTML='<h1>Admin</h1><p>Add your Firebase config in config.js first.</p>'}
 else{firebase.initializeApp(config);auth=firebase.auth();db=firebase.firestore();
